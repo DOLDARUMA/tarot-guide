@@ -1,4 +1,512 @@
 {
   "voice": "sanaechan",
-  "clips": {}
+  "clips": {
+    "00-upright": {
+      "file": "00-upright.mp3"
+    },
+    "00-reversed": {
+      "file": "00-reversed.mp3"
+    },
+    "01-upright": {
+      "file": "01-upright.mp3"
+    },
+    "01-reversed": {
+      "file": "01-reversed.mp3"
+    },
+    "02-upright": {
+      "file": "02-upright.mp3"
+    },
+    "02-reversed": {
+      "file": "02-reversed.mp3"
+    },
+    "03-upright": {
+      "file": "03-upright.mp3"
+    },
+    "03-reversed": {
+      "file": "03-reversed.mp3"
+    },
+    "04-upright": {
+      "file": "04-upright.mp3"
+    },
+    "04-reversed": {
+      "file": "04-reversed.mp3"
+    },
+    "05-upright": {
+      "file": "05-upright.mp3"
+    },
+    "05-reversed": {
+      "file": "05-reversed.mp3"
+    },
+    "06-upright": {
+      "file": "06-upright.mp3"
+    },
+    "06-reversed": {
+      "file": "06-reversed.mp3"
+    },
+    "07-upright": {
+      "file": "07-upright.mp3"
+    },
+    "07-reversed": {
+      "file": "07-reversed.mp3"
+    },
+    "08-upright": {
+      "file": "08-upright.mp3"
+    },
+    "08-reversed": {
+      "file": "08-reversed.mp3"
+    },
+    "09-upright": {
+      "file": "09-upright.mp3"
+    },
+    "09-reversed": {
+      "file": "09-reversed.mp3"
+    },
+    "10-upright": {
+      "file": "10-upright.mp3"
+    },
+    "10-reversed": {
+      "file": "10-reversed.mp3"
+    },
+    "11-upright": {
+      "file": "11-upright.mp3"
+    },
+    "11-reversed": {
+      "file": "11-reversed.mp3"
+    },
+    "12-upright": {
+      "file": "12-upright.mp3"
+    },
+    "12-reversed": {
+      "file": "12-reversed.mp3"
+    },
+    "13-upright": {
+      "file": "13-upright.mp3"
+    },
+    "13-reversed": {
+      "file": "13-reversed.mp3"
+    },
+    "14-upright": {
+      "file": "14-upright.mp3"
+    },
+    "14-reversed": {
+      "file": "14-reversed.mp3"
+    },
+    "15-upright": {
+      "file": "15-upright.mp3"
+    },
+    "15-reversed": {
+      "file": "15-reversed.mp3"
+    },
+    "16-upright": {
+      "file": "16-upright.mp3"
+    },
+    "16-reversed": {
+      "file": "16-reversed.mp3"
+    },
+    "17-upright": {
+      "file": "17-upright.mp3"
+    },
+    "17-reversed": {
+      "file": "17-reversed.mp3"
+    },
+    "18-upright": {
+      "file": "18-upright.mp3"
+    },
+    "18-reversed": {
+      "file": "18-reversed.mp3"
+    },
+    "19-upright": {
+      "file": "19-upright.mp3"
+    },
+    "19-reversed": {
+      "file": "19-reversed.mp3"
+    },
+    "20-upright": {
+      "file": "20-upright.mp3"
+    },
+    "20-reversed": {
+      "file": "20-reversed.mp3"
+    },
+    "21-upright": {
+      "file": "21-upright.mp3"
+    },
+    "21-reversed": {
+      "file": "21-reversed.mp3"
+    },
+    "22-upright": {
+      "file": "22-upright.mp3"
+    },
+    "22-reversed": {
+      "file": "22-reversed.mp3"
+    },
+    "23-upright": {
+      "file": "23-upright.mp3"
+    },
+    "23-reversed": {
+      "file": "23-reversed.mp3"
+    },
+    "24-upright": {
+      "file": "24-upright.mp3"
+    },
+    "24-reversed": {
+      "file": "24-reversed.mp3"
+    },
+    "25-upright": {
+      "file": "25-upright.mp3"
+    },
+    "25-reversed": {
+      "file": "25-reversed.mp3"
+    },
+    "26-upright": {
+      "file": "26-upright.mp3"
+    },
+    "26-reversed": {
+      "file": "26-reversed.mp3"
+    },
+    "27-upright": {
+      "file": "27-upright.mp3"
+    },
+    "27-reversed": {
+      "file": "27-reversed.mp3"
+    },
+    "28-upright": {
+      "file": "28-upright.mp3"
+    },
+    "28-reversed": {
+      "file": "28-reversed.mp3"
+    },
+    "29-upright": {
+      "file": "29-upright.mp3"
+    },
+    "29-reversed": {
+      "file": "29-reversed.mp3"
+    },
+    "30-upright": {
+      "file": "30-upright.mp3"
+    },
+    "30-reversed": {
+      "file": "30-reversed.mp3"
+    },
+    "31-upright": {
+      "file": "31-upright.mp3"
+    },
+    "31-reversed": {
+      "file": "31-reversed.mp3"
+    },
+    "32-upright": {
+      "file": "32-upright.mp3"
+    },
+    "32-reversed": {
+      "file": "32-reversed.mp3"
+    },
+    "33-upright": {
+      "file": "33-upright.mp3"
+    },
+    "33-reversed": {
+      "file": "33-reversed.mp3"
+    },
+    "34-upright": {
+      "file": "34-upright.mp3"
+    },
+    "34-reversed": {
+      "file": "34-reversed.mp3"
+    },
+    "35-upright": {
+      "file": "35-upright.mp3"
+    },
+    "35-reversed": {
+      "file": "35-reversed.mp3"
+    },
+    "36-upright": {
+      "file": "36-upright.mp3"
+    },
+    "36-reversed": {
+      "file": "36-reversed.mp3"
+    },
+    "37-upright": {
+      "file": "37-upright.mp3"
+    },
+    "37-reversed": {
+      "file": "37-reversed.mp3"
+    },
+    "38-upright": {
+      "file": "38-upright.mp3"
+    },
+    "38-reversed": {
+      "file": "38-reversed.mp3"
+    },
+    "39-upright": {
+      "file": "39-upright.mp3"
+    },
+    "39-reversed": {
+      "file": "39-reversed.mp3"
+    },
+    "40-upright": {
+      "file": "40-upright.mp3"
+    },
+    "40-reversed": {
+      "file": "40-reversed.mp3"
+    },
+    "41-upright": {
+      "file": "41-upright.mp3"
+    },
+    "41-reversed": {
+      "file": "41-reversed.mp3"
+    },
+    "42-upright": {
+      "file": "42-upright.mp3"
+    },
+    "42-reversed": {
+      "file": "42-reversed.mp3"
+    },
+    "43-upright": {
+      "file": "43-upright.mp3"
+    },
+    "43-reversed": {
+      "file": "43-reversed.mp3"
+    },
+    "44-upright": {
+      "file": "44-upright.mp3"
+    },
+    "44-reversed": {
+      "file": "44-reversed.mp3"
+    },
+    "45-upright": {
+      "file": "45-upright.mp3"
+    },
+    "45-reversed": {
+      "file": "45-reversed.mp3"
+    },
+    "46-upright": {
+      "file": "46-upright.mp3"
+    },
+    "46-reversed": {
+      "file": "46-reversed.mp3"
+    },
+    "47-upright": {
+      "file": "47-upright.mp3"
+    },
+    "47-reversed": {
+      "file": "47-reversed.mp3"
+    },
+    "48-upright": {
+      "file": "48-upright.mp3"
+    },
+    "48-reversed": {
+      "file": "48-reversed.mp3"
+    },
+    "49-upright": {
+      "file": "49-upright.mp3"
+    },
+    "49-reversed": {
+      "file": "49-reversed.mp3"
+    },
+    "50-upright": {
+      "file": "50-upright.mp3"
+    },
+    "50-reversed": {
+      "file": "50-reversed.mp3"
+    },
+    "51-upright": {
+      "file": "51-upright.mp3"
+    },
+    "51-reversed": {
+      "file": "51-reversed.mp3"
+    },
+    "52-upright": {
+      "file": "52-upright.mp3"
+    },
+    "52-reversed": {
+      "file": "52-reversed.mp3"
+    },
+    "53-upright": {
+      "file": "53-upright.mp3"
+    },
+    "53-reversed": {
+      "file": "53-reversed.mp3"
+    },
+    "54-upright": {
+      "file": "54-upright.mp3"
+    },
+    "54-reversed": {
+      "file": "54-reversed.mp3"
+    },
+    "55-upright": {
+      "file": "55-upright.mp3"
+    },
+    "55-reversed": {
+      "file": "55-reversed.mp3"
+    },
+    "56-upright": {
+      "file": "56-upright.mp3"
+    },
+    "56-reversed": {
+      "file": "56-reversed.mp3"
+    },
+    "57-upright": {
+      "file": "57-upright.mp3"
+    },
+    "57-reversed": {
+      "file": "57-reversed.mp3"
+    },
+    "58-upright": {
+      "file": "58-upright.mp3"
+    },
+    "58-reversed": {
+      "file": "58-reversed.mp3"
+    },
+    "59-upright": {
+      "file": "59-upright.mp3"
+    },
+    "59-reversed": {
+      "file": "59-reversed.mp3"
+    },
+    "60-upright": {
+      "file": "60-upright.mp3"
+    },
+    "60-reversed": {
+      "file": "60-reversed.mp3"
+    },
+    "61-upright": {
+      "file": "61-upright.mp3"
+    },
+    "61-reversed": {
+      "file": "61-reversed.mp3"
+    },
+    "62-upright": {
+      "file": "62-upright.mp3"
+    },
+    "62-reversed": {
+      "file": "62-reversed.mp3"
+    },
+    "63-upright": {
+      "file": "63-upright.mp3"
+    },
+    "63-reversed": {
+      "file": "63-reversed.mp3"
+    },
+    "64-upright": {
+      "file": "64-upright.mp3"
+    },
+    "64-reversed": {
+      "file": "64-reversed.mp3"
+    },
+    "65-upright": {
+      "file": "65-upright.mp3"
+    },
+    "65-reversed": {
+      "file": "65-reversed.mp3"
+    },
+    "66-upright": {
+      "file": "66-upright.mp3"
+    },
+    "66-reversed": {
+      "file": "66-reversed.mp3"
+    },
+    "67-upright": {
+      "file": "67-upright.mp3"
+    },
+    "67-reversed": {
+      "file": "67-reversed.mp3"
+    },
+    "68-upright": {
+      "file": "68-upright.mp3"
+    },
+    "68-reversed": {
+      "file": "68-reversed.mp3"
+    },
+    "69-upright": {
+      "file": "69-upright.mp3"
+    },
+    "69-reversed": {
+      "file": "69-reversed.mp3"
+    },
+    "70-upright": {
+      "file": "70-upright.mp3"
+    },
+    "70-reversed": {
+      "file": "70-reversed.mp3"
+    },
+    "71-upright": {
+      "file": "71-upright.mp3"
+    },
+    "71-reversed": {
+      "file": "71-reversed.mp3"
+    },
+    "72-upright": {
+      "file": "72-upright.mp3"
+    },
+    "72-reversed": {
+      "file": "72-reversed.mp3"
+    },
+    "73-upright": {
+      "file": "73-upright.mp3"
+    },
+    "73-reversed": {
+      "file": "73-reversed.mp3"
+    },
+    "74-upright": {
+      "file": "74-upright.mp3"
+    },
+    "74-reversed": {
+      "file": "74-reversed.mp3"
+    },
+    "75-upright": {
+      "file": "75-upright.mp3"
+    },
+    "75-reversed": {
+      "file": "75-reversed.mp3"
+    },
+    "76-upright": {
+      "file": "76-upright.mp3"
+    },
+    "76-reversed": {
+      "file": "76-reversed.mp3"
+    },
+    "77-upright": {
+      "file": "77-upright.mp3"
+    },
+    "77-reversed": {
+      "file": "77-reversed.mp3"
+    },
+    "r-intro": {
+      "file": "r-intro.mp3"
+    },
+    "r-overview": {
+      "file": "r-overview.mp3"
+    },
+    "r-past": {
+      "file": "r-past.mp3"
+    },
+    "r-present": {
+      "file": "r-present.mp3"
+    },
+    "r-obstacle": {
+      "file": "r-obstacle.mp3"
+    },
+    "r-hidden": {
+      "file": "r-hidden.mp3"
+    },
+    "r-guide": {
+      "file": "r-guide.mp3"
+    },
+    "r-outlook": {
+      "file": "r-outlook.mp3"
+    },
+    "r-general": {
+      "file": "r-general.mp3"
+    },
+    "r-love": {
+      "file": "r-love.mp3"
+    },
+    "r-work": {
+      "file": "r-work.mp3"
+    },
+    "r-money": {
+      "file": "r-money.mp3"
+    },
+    "r-close": {
+      "file": "r-close.mp3"
+    }
+  }
 }
