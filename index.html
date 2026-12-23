@@ -6,7 +6,47 @@
 .speechbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px;padding:10px 12px;margin:8px 0;border:1px solid #77623f;border-radius:14px;background:#22243a;box-shadow:0 5px 20px #0004}.speechbar span{flex:1;font-size:13px}.speechbar button{font-size:13px;min-height:44px;white-space:nowrap}.reading-progress{display:flex;gap:8px;margin:14px 0}.reading-progress>span{flex:1;background:#353a51;height:5px;border-radius:10px}.reading-progress>span.done{background:var(--gold)}.reveal-hero{text-align:center;padding:16px 6px}.reveal-hero .cardart{margin:12px auto;max-width:190px}.reveal-hero h3{font-size:22px}.reading-label{font-size:13px;color:var(--gold);font-weight:700}.reveal-hero .back{margin:12px auto;display:grid;place-items:center;width:min(46vw,165px);height:245px;font-size:42px}.reading-actions{display:grid;gap:8px;margin:16px 0}.reading-actions button{min-height:50px;font-weight:650}.reading-actions .secondary{color:var(--gold)}.reading-summary{border:1px solid #8b7450}.reading-summary p{line-height:1.85}.soundbar{flex-wrap:wrap}.soundbar #soundStatus{flex:1;min-width:130px}.reading-replay{width:100%;margin:8px 0 0}.reveal-hero .cardart{animation:arcanaReveal .25s ease-out}@keyframes arcanaReveal{from{opacity:.35;transform:scale(.94)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.reveal-hero .cardart{animation:none}}
 
 .profile-note{margin:10px 0;overflow-wrap:anywhere}.profile-note p{margin:5px 0 0}.reading-summary p{overflow-wrap:anywhere}#practiceBody .two>.field{min-width:0}#practiceBody select{max-width:100%}
-</style></head><body><header><div class="brand"><div class="logo">☾</div><div><div class="eyebrow">The art of reading</div><h1>ARCANA</h1></div></div><button id="install" class="smallbtn hidden">＋ ติดตั้งแอป</button><span id="headerSub" class="muted">Tarot Guide · v1.4</span><button id="soundToggle" class="smallbtn" type="button" aria-pressed="true">🔊 เสียง</button></header><main><div class="soundbar"><button id="soundTest" type="button">▶ ทดสอบเสียง</button><span id="soundStatus" class="muted" role="status"></span></div><div id="speechBar" class="speechbar hidden"><span id="speechState" role="status" aria-live="polite"></span><button id="speechStop" type="button">■ หยุดเสียงอ่าน</button></div>
+
+/* Immersive card table */
+.card-table{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#34304c 0%,#20243a 55%,#171b2b 100%);border:1px solid #514966;border-radius:20px;margin:14px 0;padding:20px 12px 16px}
+.card-table:before{content:"";position:absolute;inset:8px;border:1px solid #bda06a33;border-radius:15px;z-index:-1;pointer-events:none}
+.card-table .back,.flip-back,.flight-card{background:radial-gradient(ellipse at center,#d5b47a16,transparent 60%),repeating-linear-gradient(45deg,#252940 0px,#252940 7px,#37354e 7px,#37354e 9px);border:1.5px solid #c5a66e;outline:1px solid #c5a66e88;outline-offset:-6px;color:#e7c68c;border-radius:10px;box-shadow:0 6px 15px #0007}
+.shuffle-scene{height:clamp(220px,57vw,285px);position:relative;max-width:350px;margin:auto;perspective:800px}
+.shuffle-scene .back{position:absolute;left:50%;top:50%;width:clamp(70px,23vw,108px);aspect-ratio:.58;transform:translate(calc(-50% + var(--offset)),calc(-50% + var(--offset))) rotate(var(--angle));transition:transform .3s}
+.shuffle-scene.running .back{animation:riffleCard 1.3s cubic-bezier(.32,.05,.22,1) both;animation-delay:var(--delay)}
+@keyframes riffleCard{0%{transform:translate(calc(-50% + var(--offset)),calc(-50% + var(--offset))) rotate(var(--angle))}28%{transform:translate(calc(-50% + var(--side)*65px),calc(-50% - 12px + var(--offset))) rotate(calc(var(--side)*20deg + var(--angle)))}53%{transform:translate(calc(-50% - var(--side)*25px),calc(-50% - 25px + var(--offset))) rotate(calc(var(--side)*-12deg))}74%{transform:translate(calc(-50% + var(--side)*42px),calc(-50% + var(--offset))) rotate(calc(var(--side)*11deg))}100%{transform:translate(calc(-50% + var(--offset)),calc(-50% + var(--offset))) rotate(var(--angle))}}
+.cut-scene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-height:clamp(170px,43vw,240px);align-items:center;perspective:800px}
+.cut-pile{position:relative;text-align:center;min-width:0;transition:opacity .4s}
+.cut-pile .back{position:relative;width:min(100%,100px);margin:0 auto 9px;box-shadow:2px 3px #444059,4px 6px #c5a66e,6px 9px #26293e,0 12px 20px #0007}
+.cut-pile small{display:block;color:var(--gold)}
+.cut-scene.running .cut-pile.chosen{z-index:2;animation:cutChosen .82s ease-in-out both}
+.cut-scene.running .cut-pile:not(.chosen){animation:cutRest .82s ease-in-out both}
+@keyframes cutChosen{0%{transform:none}25%{transform:translateY(-32px) rotate(-8deg) scale(1.06)}73%{transform:translateX(var(--shift)) translateY(-15px) rotate(4deg)}100%{transform:translateX(var(--shift)) translateY(4px) scale(1.02)}}
+@keyframes cutRest{0%,25%{opacity:1;transform:none}100%{opacity:0;transform:translateX(var(--shift)) translateY(10px) scale(.92)}}
+.drawgrid{gap:9px;max-width:480px;margin:0 auto}
+.drawgrid .back{min-height:54px;aspect-ratio:.63;transition:opacity .2s,transform .2s;box-shadow:0 4px 10px #0007}
+.drawgrid .back:not(:disabled):active{transform:translateY(-8px) rotate(-3deg)}
+.drawgrid .back.in-flight{opacity:.18}
+.chosen-tray{display:flex;justify-content:center;gap:12px;padding:10px 0 18px}
+.chosen-slot{width:clamp(48px,16vw,76px);aspect-ratio:.62;border:1px dashed #b99e6e77;border-radius:8px;display:grid;place-items:center;color:#c8b17f;font-size:16px}
+.chosen-slot.filled{background:repeating-linear-gradient(45deg,#262940,#262940 7px,#37354e 7px,#37354e 9px);border:1px solid #d1b174;outline:1px solid #d1b17466;outline-offset:-5px}
+.flight-card{position:fixed!important;margin:0!important;z-index:100;pointer-events:none;display:grid;place-items:center;font-size:25px;transition:transform .48s cubic-bezier(.2,.8,.22,1),opacity .48s;transform-origin:top left}
+.flip-scene{width:min(56vw,190px);aspect-ratio:.58;perspective:1000px;margin:12px auto 16px}
+.flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.3,.7,.22,1)}
+.flip-scene.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden}
+.flip-back{width:100%;height:100%;display:grid;place-items:center;font-size:42px;padding:0}
+.flip-front{transform:rotateY(180deg)}
+.flip-front .cardart{width:100%;height:100%;max-width:none;margin:0;animation:none;aspect-ratio:auto}
+.flip-front .cardart img{background:#e2d3ad}
+.reveal-hero .cardart{animation:none}
+.reveal-hero .flip-back{margin:0;height:100%;width:100%}
+.table-caption{text-align:center;color:#c8b17f;font-size:13px;min-height:1.65em;margin:5px 0 0}
+.reading-actions button:disabled{opacity:.52}
+@media(max-width:360px){.cut-scene{gap:7px}.drawgrid{gap:5px}.card-table{padding:16px 8px}}
+@media(prefers-reduced-motion:reduce){.shuffle-scene.running .back,.cut-scene.running .cut-pile{animation-duration:.01ms!important;animation-delay:0ms!important}.flip-inner,.flight-card{transition-duration:.01ms!important}}
+
+</style></head><body><header><div class="brand"><div class="logo">☾</div><div><div class="eyebrow">The art of reading</div><h1>ARCANA</h1></div></div><button id="install" class="smallbtn hidden">＋ ติดตั้งแอป</button><span id="headerSub" class="muted">Tarot Guide · v1.5</span><button id="soundToggle" class="smallbtn" type="button" aria-pressed="true">🔊 เสียง</button></header><main><div class="soundbar"><button id="soundTest" type="button">▶ ทดสอบเสียง</button><span id="soundStatus" class="muted" role="status"></span></div><div id="speechBar" class="speechbar hidden"><span id="speechState" role="status" aria-live="polite"></span><button id="speechStop" type="button">■ หยุดเสียงอ่าน</button></div>
 <section id="guide"><div class="topline"><div><div class="sectiontitle">01 · Discover</div><h2>เปิดโลกไพ่ทาโรต์</h2></div><span id="position" class="muted"></span></div><div id="guideChips" class="chips"></div><div class="progress"><i id="progress"></i></div><div class="guide-layout"><div><div id="stage" class="stage" aria-label="ปัดซ้ายหรือขวาเพื่อเปลี่ยนไพ่"></div><div class="controls"><button id="prev">‹ ก่อนหน้า</button><button id="flip">↻ กลับหัว</button><button id="next">ถัดไป ›</button></div><button id="voiceRead" type="button">🔈 ฟังความหมายไพ่</button><span id="voiceStatus" class="muted" role="status"></span><div class="muted" style="text-align:center">ปัดซ้ายไปใบถัดไป · ปัดขวาย้อนกลับ</div></div><div id="details" aria-live="polite"></div></div></section>
 <section id="library" class="hidden"><div class="sectiontitle">02 · Library</div><h2>คลังไพ่ 78 ใบ</h2><div class="field"><input id="search" type="search" placeholder="ค้นชื่อไทย / อังกฤษ / ความหมาย" aria-label="ค้นไพ่"></div><div id="libChips" class="chips"></div><div class="two"><select id="element" aria-label="ธาตุ"><option value="all">ทุกธาตุ</option><option>ไฟ</option><option>น้ำ</option><option>ลม</option><option>ดิน</option></select><select id="theme" aria-label="หัวข้อ"><option value="all">ทุกหัวข้อ</option><option value="love">ความรัก / ความสัมพันธ์</option><option value="work">งาน / การพัฒนา</option><option value="money">เงิน / ความมั่นคง</option></select></div><p id="libCount" class="muted"></p><div id="libraryGrid" class="grid"></div></section>
 <section id="practice" class="hidden"><div class="sectiontitle">03 · Reading room</div><h2>ห้องฝึกอ่านไพ่</h2><p class="muted">ตั้งคำถาม · สับ · ตัด · หยิบ · สังเกต · ตีความ</p><div id="practiceBody"></div></section>
@@ -50,34 +90,91 @@ function contextLabel(s){return (contextOptions[s.theme]||[]).find(([k])=>k===s.
 function personLabel(s){const p=s.profile||{};return p.nickname?'คุณ'+p.nickname:'คุณ'}
 function contextPrompt(s,i){const a=focusOptions[s.profile?.situation];if(!a)return '';const total=spreads[s.type].length;return a[total===1?2:Math.min(i,2)]}
 function contextIntro(s){const p=s.profile||{};const age=p.age?'ในวัย '+p.age+' ปี':'',situation=contextLabel(s);let intro=personLabel(s);if(age)intro+=' '+age;if(situation)intro+=' ที่ระบุว่า '+situation;return intro}
-function contextBridge(s,i,meaning){const p=s.profile||{},n=contextPrompt(s,i);let x=n?'เมื่อนำความหมายเรื่อง '+meaning+' มาเป็นคำถามกับสถานการณ์ของคุณ ลองพิจารณาว่า '+n:'ลองพิจารณาว่าความหมายเรื่อง '+meaning+' เชื่อมกับสิ่งที่เกิดขึ้นจริงอย่างไร';if(p.context)x+=' โดยอ้างอิงสิ่งที่คุณเล่าไว้';return x}
+function contextBridge(s,i,meaning){const n=contextPrompt(s,i);return n?directPhrase(n):''}
 function fillContextOptions(){const theme=$('pTheme').value||'general';$('situation').innerHTML=contextOptions[theme].map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('');$('situation').value='';}
 function readProfile(){const raw=$('pAge').value.trim();const age=raw&&Number.isInteger(+raw)&&+raw>=1&&+raw<=120?+raw:null;return {age,gender:$('pGender').value,nickname:$('pName').value.trim().slice(0,32),situation:$('situation').value,context:$('pContext').value.trim().slice(0,500)}}
 function profileDisplay(s){const p=s.profile||{},items=[p.nickname?'คุณ'+p.nickname:'',p.age?'อายุ '+p.age+' ปี':'',genderOptions.find(([k])=>k===p.gender&&k)?.[1]||'',contextLabel(s)].filter(Boolean);return items.length||p.context?'<div class="notice profile-note"><strong>ข้อมูลประกอบการอ่าน</strong><br>'+esc(items.join(' · '))+(p.context?'<p>'+esc(p.context)+'</p>':'')+'</div>':''}
 
-function renderPractice(){let b=$('practiceBody');if(step===0){b.innerHTML=`<div class="panel"><div class="step">STEP 01 · ตั้งคำถาม</div><h3>มาทำความรู้จักกันก่อน</h3><p class="muted">เลือกตอบเท่าที่สะดวก ข้อมูลช่วยให้คำอ่านเข้ากับสถานการณ์ของคุณมากขึ้น ไม่ต้องระบุข้อมูลจริงทั้งหมด</p><div class="field"><label for="pName">ชื่อเล่น / คำเรียก (ไม่บังคับ)</label><input id="pName" maxlength="32" placeholder="เช่น ดอล"></div><div class="two"><div class="field"><label for="pAge">อายุ (ปี)</label><input id="pAge" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="ไม่ระบุก็ได้"></div><div class="field"><label for="pGender">เพศ (ไม่บังคับ)</label><select id="pGender">${genderOptions.map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div></div><p class="muted">เพศใช้เป็นข้อมูลประกอบที่คุณเลือกแชร์ ไม่ใช้กำหนดนิสัยหรือความหมายไพ่</p><h3>เรื่องที่อยากเปิดไพ่</h3><div class="field"><label for="pTheme">หัวข้อ</label><select id="pTheme">${Object.entries(themeNames).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div class="field"><label for="situation">สถานการณ์ตอนนี้ (ไม่บังคับ)</label><select id="situation"></select></div><div class="field"><label for="pContext">เล่าเรื่องเพิ่มเติม (ไม่บังคับ)</label><textarea id="pContext" rows="3" maxlength="500" placeholder="เช่น คุยกันมาสามเดือน แต่ช่วงนี้เขาตอบช้าลง อยากรู้ว่าควรคุยกันอย่างไร"></textarea><p class="muted">ไม่ต้องใส่ชื่อจริง เบอร์โทร ที่อยู่ หรือข้อมูลลับของใคร</p></div><div class="field"><label for="question">คำถามของคุณ (ไม่บังคับ)</label><textarea id="question" rows="2" placeholder="เช่น ฉันควรทำความเข้าใจอะไรในความสัมพันธ์นี้?"></textarea></div><div class="field"><label for="spreadType">รูปแบบการวางไพ่</label><select id="spreadType"><option value="one">1 ใบ · ข้อคิด</option><option value="three" selected>3 ใบ · สถานการณ์ / สิ่งที่ควรเข้าใจ / แนวทาง</option><option value="time">3 ใบ · อดีต / ปัจจุบัน / แนวโน้ม</option></select></div><label class="checkline"><input type="checkbox" id="allowRev" checked> ฝึกอ่านไพ่กลับหัวด้วย</label><label class="checkline"><input type="checkbox" id="autoVoice" ${get("autoVoice",true)?"checked":""}> อ่านความหมายด้วยเสียงอัตโนมัติเมื่อเปิดไพ่</label><p class="muted">เปิดไพ่ทีละใบ ฟังคำอธิบาย แล้วกดไปใบถัดไปได้ตามจังหวะของคุณ</p><div class="deck"><div class="back">✦</div></div><p class="muted">ข้อมูลประกอบเก็บในรอบนี้เท่านั้น ไม่บันทึกอายุ เพศ ชื่อเล่น หรือเรื่องที่เล่าในประวัติอัตโนมัติ การบันทึกคำถามและโน้ตเป็นทางเลือกภายหลัง</p><button id="startPractice" class="primary full">แตะสำรับและเริ่มฝึก</button></div>`;fillContextOptions();$('pTheme').onchange=fillContextOptions;$('startPractice').onclick=()=>{if($('pAge').value.trim()&&!$('pAge').checkValidity()){$('pAge').reportValidity();return}session={profile:readProfile(),question:$('question').value.trim(),theme:$('pTheme').value,type:$('spreadType').value,allow:$('allowRev').checked,deck:CARDS.map(c=>c.id),picked:[],note:'',saved:false,opened:0,cursor:0,autoVoice:$('autoVoice').checked};put('autoVoice',session.autoVoice);step=1;renderPractice()};return}if(step===1||step===2){b.innerHTML=`<div class="panel"><div class="step">STEP 0${step+1} · ${step===1?'ผู้ถามสับไพ่':'ผู้เปิดไพ่สับอีกครั้ง'}</div><h3>${step===1?'ตั้งใจถึงคำถาม แล้วสับไพ่':'สับไพ่รอบที่สอง'}</h3><p class="muted">${step===1?'ลองนึกว่ากำลังสับสำรับจริง':'เตรียมสำรับให้พร้อมก่อนตัดกอง'}</p><div class="deck" id="shuffleDeck"><div class="back">✧</div><div class="back">☾</div><div class="back">✦</div></div><button id="shuffleBtn" class="primary full">สับไพ่</button></div>`;$('shuffleBtn').onclick=()=>{shuffle(session.deck);$('shuffleDeck').classList.add('shuffle');$('shuffleBtn').disabled=true;setTimeout(()=>{step++;renderPractice()},650)};return}if(step===3){b.innerHTML=`<div class="panel"><div class="step">STEP 04 · ตัดไพ่</div><h3>เลือกกองที่ต้องการวางบนสุด</h3><div class="deck">${['ซ้าย','กลาง','ขวา'].map((s,i)=>`<div style="text-align:center"><button class="back" data-cut="${i}" aria-label="เลือกกอง${s}">✦</button><small>${s}</small></div>`).join('')}</div><p class="muted">ตัดสำรับเป็น 3 กอง แล้วนำกองที่เลือกขึ้นบน</p></div>`;b.querySelectorAll('[data-cut]').forEach(x=>x.onclick=()=>{let k=+x.dataset.cut*26;session.deck=session.deck.slice(k).concat(session.deck.slice(0,k));step=4;renderPractice()});return}if(step===4){let total=spreads[session.type].length,n=session.picked.length;b.innerHTML=`<div class="panel"><div class="step">STEP 05 · หยิบไพ่ ${n}/${total}</div><h3>${esc(spreads[session.type][n])}</h3><p class="muted">แตะไพ่คว่ำใบใดก็ได้จาก 15 ใบด้านบนของสำรับ</p><div class="drawgrid">${session.deck.slice(0,15).map((id,i)=>`<button class="back" data-pick="${i}" aria-label="หยิบไพ่คว่ำใบที่ ${i+1}">✧</button>`).join('')}</div>${n?`<p class="muted">เลือกแล้ว ${n} ใบ</p>`:''}</div>`;b.querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>{let i=+x.dataset.pick,id=session.deck.splice(i,1)[0];session.picked.push({id,rev:session.allow&&randomInt(2)===1});if(session.picked.length===total)step=5;renderPractice()});return}if(step===5||step===6){renderReadingStage(b);return}}
 
+let animationBusy=false;
+function motionMs(ms){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms}
+function runTableAnimation(root,ms,done){
+ if(animationBusy||!session)return;
+ animationBusy=true;const current=session,phase=step;
+ const buttons=[...root.querySelectorAll('button')];buttons.forEach(x=>x.disabled=true);
+ setTimeout(()=>{animationBusy=false;if(session===current&&step===phase){done();}else buttons.forEach(x=>x.disabled=false)},motionMs(ms));
+}
+function scrollReadingTop(){if(tab==='practice')window.scrollTo({top:0,behavior:'instant'})}
+function drawFlight(from,to,done){
+ if(animationBusy)return;
+ let a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+ let flyer=document.createElement('div');flyer.className='flight-card';flyer.textContent='✦';
+ Object.assign(flyer.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
+ document.body.appendChild(flyer);from.classList.add('in-flight');
+ const run=()=>{flyer.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale('+(b.width/a.width)+','+(b.height/a.height)+')';};
+ requestAnimationFrame(()=>requestAnimationFrame(run));
+ runTableAnimation($('practiceBody'),520,()=>{flyer.remove();done()});
+ // Clean up the floating element even if the session changes.
+ setTimeout(()=>flyer.remove(),motionMs(580));
+}
+function cardFlipMarkup(card,rev,open,i){
+ return '<div class="flip-scene '+(open?'flipped':'')+'" id="flipScene"><div class="flip-inner"><button type="button" class="flip-face flip-back" id="tapCard" aria-label="พลิกไพ่ใบที่ '+(i+1)+'" '+(open?'disabled tabindex="-1" aria-hidden="true"':'')+'>✦</button><div class="flip-face flip-front" '+(open?'':'aria-hidden="true"')+'>'+img(card,rev)+'</div></div></div>';
+}
+
+function renderPractice(){let b=$('practiceBody');if(step===0){b.innerHTML=`<div class="panel"><div class="step">STEP 01 · ตั้งคำถาม</div><h3>มาทำความรู้จักกันก่อน</h3><p class="muted">เลือกตอบเท่าที่สะดวก ข้อมูลช่วยให้คำอ่านเข้ากับสถานการณ์ของคุณมากขึ้น ไม่ต้องระบุข้อมูลจริงทั้งหมด</p><div class="field"><label for="pName">ชื่อเล่น / คำเรียก (ไม่บังคับ)</label><input id="pName" maxlength="32" placeholder="เช่น ดอล"></div><div class="two"><div class="field"><label for="pAge">อายุ (ปี)</label><input id="pAge" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="ไม่ระบุก็ได้"></div><div class="field"><label for="pGender">เพศ (ไม่บังคับ)</label><select id="pGender">${genderOptions.map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div></div><p class="muted">เพศใช้เป็นข้อมูลประกอบที่คุณเลือกแชร์ ไม่ใช้กำหนดนิสัยหรือความหมายไพ่</p><h3>เรื่องที่อยากเปิดไพ่</h3><div class="field"><label for="pTheme">หัวข้อ</label><select id="pTheme">${Object.entries(themeNames).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div class="field"><label for="situation">สถานการณ์ตอนนี้ (ไม่บังคับ)</label><select id="situation"></select></div><div class="field"><label for="pContext">เล่าเรื่องเพิ่มเติม (ไม่บังคับ)</label><textarea id="pContext" rows="3" maxlength="500" placeholder="เช่น คุยกันมาสามเดือน แต่ช่วงนี้เขาตอบช้าลง อยากรู้ว่าควรคุยกันอย่างไร"></textarea><p class="muted">ไม่ต้องใส่ชื่อจริง เบอร์โทร ที่อยู่ หรือข้อมูลลับของใคร</p></div><div class="field"><label for="question">คำถามของคุณ (ไม่บังคับ)</label><textarea id="question" rows="2" placeholder="เช่น ฉันควรทำความเข้าใจอะไรในความสัมพันธ์นี้?"></textarea></div><div class="field"><label for="spreadType">รูปแบบการวางไพ่</label><select id="spreadType"><option value="one">1 ใบ · ข้อคิด</option><option value="three" selected>3 ใบ · สถานการณ์ / สิ่งที่ควรเข้าใจ / แนวทาง</option><option value="time">3 ใบ · อดีต / ปัจจุบัน / แนวโน้ม</option></select></div><label class="checkline"><input type="checkbox" id="allowRev" checked> ฝึกอ่านไพ่กลับหัวด้วย</label><label class="checkline"><input type="checkbox" id="autoVoice" ${get("autoVoice",true)?"checked":""}> อ่านความหมายด้วยเสียงอัตโนมัติเมื่อเปิดไพ่</label><p class="muted">เปิดไพ่ทีละใบ ฟังคำอธิบาย แล้วกดไปใบถัดไปได้ตามจังหวะของคุณ</p><div class="deck"><div class="back">✦</div></div><p class="muted">ข้อมูลประกอบเก็บในรอบนี้เท่านั้น ไม่บันทึกอายุ เพศ ชื่อเล่น หรือเรื่องที่เล่าในประวัติอัตโนมัติ การบันทึกคำถามและโน้ตเป็นทางเลือกภายหลัง</p><button id="startPractice" class="primary full">แตะสำรับและเริ่มฝึก</button></div>`;fillContextOptions();$('pTheme').onchange=fillContextOptions;$('startPractice').onclick=()=>{if($('pAge').value.trim()&&!$('pAge').checkValidity()){$('pAge').reportValidity();return}session={profile:readProfile(),question:$('question').value.trim(),theme:$('pTheme').value,type:$('spreadType').value,allow:$('allowRev').checked,deck:CARDS.map(c=>c.id),picked:[],note:'',saved:false,opened:0,cursor:0,autoVoice:$('autoVoice').checked};put('autoVoice',session.autoVoice);step=1;renderPractice()};return}if(step===1||step===2){
+ b.innerHTML='<div class="panel"><div class="step">STEP 0'+(step+1)+' · สับไพ่รอบที่ '+step+'/2</div><h3>'+(step===1?'สับไพ่ด้วยตัวคุณเอง':'ให้ผู้อ่านสับไพ่อีกครั้ง')+'</h3><p class="muted">นึกถึงคำถามที่ต้องการเปิดไพ่ แล้วกดสับสำรับ</p><div class="card-table"><div id="shuffleDeck" class="shuffle-scene">'+Array.from({length:8},(_,i)=>'<div aria-hidden="true" class="back" style="--offset:'+(i-3.5)*1.7+'px;--angle:'+((i-3.5)*1.4)+'deg;--side:'+(i%2?1:-1)+';--delay:'+(i*35)+'ms">✦</div>').join('')+'</div><p class="table-caption" id="shuffleText">สำรับไพ่ 78 ใบ</p></div><button id="shuffleBtn" class="primary full">สับไพ่</button></div>';
+ $('shuffleBtn').onclick=()=>{if(animationBusy)return;shuffle(session.deck);$('shuffleDeck').classList.add('running');$('shuffleText').textContent='กำลังแยกและสับไพ่เข้าด้วยกัน…';runTableAnimation(b,1600,()=>{step++;renderPractice();scrollReadingTop()})};return;
+}
+if(step===3){
+ b.innerHTML='<div class="panel"><div class="step">STEP 04 · ตัดไพ่</div><h3>เลือกกองที่จะวางไว้ด้านบน</h3><p class="muted">ไพ่ถูกแบ่งเป็น 3 กอง กองละ 26 ใบ</p><div class="card-table"><div class="cut-scene" id="cutScene">'+['ซ้าย','กลาง','ขวา'].map((s,i)=>'<div class="cut-pile" style="--shift:'+((1-i)*100)+'%"><button class="back" data-cut="'+i+'" aria-label="เลือกกอง'+s+'">✦</button><small>กอง'+s+'</small></div>').join('')+'</div><p id="cutText" class="table-caption">แตะกองไพ่ที่ต้องการ</p></div></div>';
+ b.querySelectorAll('[data-cut]').forEach(x=>x.onclick=()=>{if(animationBusy)return;const k=+x.dataset.cut*26;x.parentElement.classList.add('chosen');$('cutScene').classList.add('running');$('cutText').textContent='กำลังนำกองที่เลือกขึ้นด้านบน…';runTableAnimation(b,860,()=>{session.deck=session.deck.slice(k).concat(session.deck.slice(0,k));step=4;renderPractice();scrollReadingTop()})});return;
+}
+if(step===4){
+ let total=spreads[session.type].length,n=session.picked.length;
+ b.innerHTML='<div class="panel"><div class="step">STEP 05 · เลือกไพ่ '+n+'/'+total+'</div><h3>'+esc(spreads[session.type][n])+'</h3><p class="muted">แตะไพ่คว่ำหนึ่งใบเพื่อวางลงในช่องด้านบน</p><div class="card-table"><div class="chosen-tray" aria-label="ไพ่ที่เลือกแล้ว">'+Array.from({length:total},(_,k)=>'<div id="slot'+k+'" class="chosen-slot '+(k<n?'filled':'')+'">'+(k<n?'✦':k+1)+'</div>').join('')+'</div><div class="drawgrid">'+session.deck.slice(0,15).map((id,i)=>'<button class="back" data-pick="'+i+'" aria-label="เลือกไพ่คว่ำใบที่ '+(i+1)+'">✧</button>').join('')+'</div><p class="table-caption">เลือกแล้ว '+n+' จาก '+total+' ใบ</p></div></div>';
+ b.querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>{if(animationBusy)return;let i=+x.dataset.pick;drawFlight(x,$('slot'+n),()=>{let id=session.deck.splice(i,1)[0];session.picked.push({id,rev:session.allow&&randomInt(2)===1});if(session.picked.length===total){step=5;renderPractice();scrollReadingTop()}else renderPractice()})});return;
+}
+if(step===5||step===6){renderReadingStage(b);return}}
+
+
+function directPhrase(s){return String(s||'').replace(/^(ลอง|พิจารณาว่า|ใช้ความหมายไพ่ตั้งคำถามกับ)/,'').trim()}
+function naturalContext(s){
+ const p=s.profile||{},q=(p.context||'')+' '+(s.question||''),who=personLabel(s);let line='';
+ // Only reflect text explicitly provided by the visitor, never infer hidden facts.
+ if(s.theme==='love'){
+  if(/ตอบช้า|ไม่ตอบ|อ่านไม่ตอบ|เงียบหาย|ห่างออก|เริ่มห่าง/.test(q))line='จากเรื่องการติดต่อที่คุณเล่า ประเด็นสำคัญคือความชัดเจนของการสื่อสาร ไม่ใช่การเดาความรู้สึกของอีกฝ่าย';
+  else if(/คนเก่า|แฟนเก่า|กลับมา|เลิกกัน/.test(q))line='เรื่องความสัมพันธ์ที่ผ่านมา ประเด็นสำคัญคือสิ่งที่ยังค้างอยู่กับเหตุผลที่ความสัมพันธ์เปลี่ยนไป';
+  else if(/ทะเลาะ|ขัดแย้ง|ไม่เข้าใจ/.test(q))line='เมื่อมีเรื่องไม่เข้าใจกัน สิ่งสำคัญคือแยกปัญหาที่เกิดขึ้นจริงออกจากความรู้สึกในขณะนั้น';
+ }else if(s.theme==='work'){
+  if(/สัมภาษณ์|สมัครงาน|หางาน/.test(q))line='สำหรับเรื่องสมัครงาน สิ่งสำคัญคือความพร้อมและโอกาสที่ตรงกับทักษะของคุณ';
+  else if(/ลาออก|เปลี่ยนงาน/.test(q))line='สำหรับการเปลี่ยนงาน สิ่งสำคัญคือเหตุผลที่อยากออกและความพร้อมของทางเลือกใหม่';
+  else if(/เครียด|กดดัน|งานหนัก|เหนื่อย/.test(q))line='จากเรื่องภาระงานที่เล่า สิ่งสำคัญคือขอบเขตและทรัพยากรที่คุณมี';
+ }else if(s.theme==='money'){
+  if(/หนี้|ผ่อน/.test(q))line='สำหรับภาระชำระเงิน สิ่งสำคัญคือยอดที่ต้องจ่ายและความสามารถในการชำระจริง';
+  else if(/ออม|เก็บเงิน/.test(q))line='สำหรับเป้าหมายออมเงิน สิ่งสำคัญคือแผนที่ทำได้ต่อเนื่อง';
+ }
+ return line;
+}
 function cardNarrative(s,i,cards,spreads,themeNames){
- const p=s.picked[i],card=cards[p.id],role=spreads[s.type][i],meaning=p.rev?card.rev:card.up,profile=s.profile||{};
- const advice=s.theme==='general'?'ลองนำประเด็นนี้ไปเทียบกับสถานการณ์จริงของคุณ':card[s.theme];
- const bridge=contextBridge(s,i,meaning),who=personLabel(s);
- const lead=i===0?contextIntro(s)+' เรามาเริ่มอ่านไพ่ใบแรกกันนะ':who+' มาดูไพ่ใบที่ '+(i+1)+' กันต่อ';
- const reference=i===0&&profile.context?' จากเรื่องที่คุณเล่าว่า '+profile.context+'. ':'';
- const question=i===0&&s.question?' คำถามของคุณคือ '+s.question+'. ':'';
- const voice=lead+'. '+reference+question+' ไพ่ในตำแหน่ง '+role+' คือ '+card.th+' '+(p.rev?'กลับหัว':'ตั้งตรง')+'. ลองสังเกตภาพ '+card.visual+'. ไพ่ใบนี้สื่อถึง '+meaning+'. ในเรื่อง'+themeNames[s.theme]+' แนวทางที่ลองพิจารณาคือ '+advice+'. '+bridge+'. '+(p.rev?'ไพ่กลับหัวชวนให้สำรวจข้อจำกัด ไม่ได้แปลว่าจะเกิดเรื่องร้ายเสมอไป.':'');
- return {title:'ใบที่ '+(i+1)+' '+card.th,role,meaning,visual:card.visual,advice,bridge,voice};
+ const p=s.picked[i],card=cards[p.id],role=spreads[s.type][i],meaning=p.rev?card.rev:card.up;
+ const advice=s.theme==='general'?'ให้ความสำคัญกับประเด็น '+meaning+' ก่อนตัดสินใจ':directPhrase(card[s.theme]);
+ const bridge=contextBridge(s,i,meaning),who=personLabel(s),extra=naturalContext(s);
+ const opening=i===0?(who==='คุณ'?'มาเริ่มกันที่ไพ่ใบแรกนะ':'มาเริ่มกันที่ไพ่ใบแรกนะ '+who):'ต่อมา ไพ่ใบที่ '+(i+1);
+ const position=s.type==='one'?'ข้อคิดหลักของการอ่านครั้งนี้':s.type==='time'?['ประเด็นจากอดีต','ภาพของปัจจุบัน','ทิศทางข้างหน้า'][i]:['ภาพสถานการณ์ตอนนี้','สิ่งที่ยังต้องทำความเข้าใจ','ทางเลือกต่อจากนี้'][i];
+ const specific=i===0&&extra?extra+'. ':'';
+ const voice=opening+'. ไพ่ที่เปิดได้คือ '+card.th+(p.rev?' ในตำแหน่งกลับหัว':' ตั้งตรง')+'. ใบนี้เป็น'+position+' มีความหมายหลักเรื่อง '+meaning+'. '+specific+'สำหรับเรื่อง'+themeNames[s.theme]+' ใบนี้เน้นให้ '+advice+'. '+(bridge?'สิ่งที่สำคัญในกรณีนี้คือ '+bridge+'. ':'')+(p.rev?'ในด้านกลับหัว ประเด็นนี้อาจมีข้อจำกัดหรือความติดขัด. ':'')+'บนภาพไพ่จะเห็น '+card.visual;
+ return {title:'ใบที่ '+(i+1)+' '+card.th,role,meaning,visual:card.visual,advice,bridge:bridge||advice,voice};
 }
 function summaryNarrative(s,cards,spreads,themeNames){
- const a=s.picked.map((p,i)=>cardNarrative(s,i,cards,spreads,themeNames)),topic=themeNames[s.theme],p=s.profile||{};
- let story=contextIntro(s)+' สำหรับเรื่อง'+topic+' ';
- if(s.question)story+='และคำถามที่ว่า “'+s.question+'” ';
- if(p.context)story+='โดยมีเรื่องที่เล่าไว้ว่า “'+p.context+'” ';
- if(a.length===1)story+='ไพ่'+cards[s.picked[0].id].th+' ชวนพิจารณาเรื่อง '+a[0].meaning;
- else if(s.type==='time')story+='เมื่อมองย้อนกลับไป ไพ่ใบแรกชวนทบทวน '+a[0].meaning+' ส่วนปัจจุบันสะท้อนประเด็น '+a[1].meaning+' เมื่อนำมาพิจารณาร่วมกัน ไพ่ใบสุดท้ายชวนมองแนวทาง '+a[2].meaning;
- else story+='ไพ่ใบแรกชวนมองสถานการณ์ผ่านประเด็น '+a[0].meaning+' ส่วนใบที่สองชวนทำความเข้าใจ '+a[1].meaning+' เมื่อนำสองมุมมองมาประกอบกัน ไพ่ใบสุดท้ายชวนพิจารณาแนวทาง '+a[2].meaning;
- if(s.picked.some(x=>x.rev))story+=' ไพ่กลับหัวชวนสำรวจความติดขัดหรือความไม่สมดุลตามความหมายแต่ละใบ';
- const last=a[a.length-1],action=last.advice+(contextPrompt(s,a.length-1)?' และ '+contextPrompt(s,a.length-1):'');
- return {story,action,voice:story+'. สิ่งที่ลองนำไปใช้ได้คือ '+action+'. '+(p.age?'เลือกสิ่งที่เหมาะกับความพร้อมและข้อจำกัดในวัยของคุณ. ':'')+'คำอ่านนี้เป็นแนวทางสะท้อนคิด ไม่ใช่การยืนยันอนาคตหรือความคิดของคนอื่น'};
+ const a=s.picked.map((p,i)=>cardNarrative(s,i,cards,spreads,themeNames)),topic=themeNames[s.theme],extra=naturalContext(s),who=personLabel(s);
+ let story=(who==='คุณ'?'':'สำหรับ'+who+' ')+'ภาพรวมเรื่อง'+topic+' จากไพ่ชุดนี้ ';
+ if(a.length===1)story+='หัวใจสำคัญอยู่ที่ '+a[0].meaning;
+ else if(s.type==='time')story+='บทเรียนจากอดีตเกี่ยวข้องกับ '+a[0].meaning+' ปัจจุบันมีประเด็นเรื่อง '+a[1].meaning+' ส่วนแนวทางข้างหน้าเน้น '+a[2].meaning;
+ else story+='ไพ่ใบแรกสะท้อนประเด็น '+a[0].meaning+' ใบที่สองเพิ่มมุมมองเรื่อง '+a[1].meaning+' ส่วนใบสุดท้ายชี้ไปที่แนวทาง '+a[2].meaning;
+ if(extra)story+='. '+extra;
+ if(s.picked.some(x=>x.rev))story+='. ไพ่กลับหัวในชุดนี้เพิ่มมุมมองเรื่องข้อจำกัดที่ควรคำนึงถึง';
+ const last=a[a.length-1],focus=contextPrompt(s,a.length-1),action=last.advice+(focus?' และ '+directPhrase(focus):'');
+ return {story,action,voice:story+'. แนวทางจากไพ่คือ '+action+'. การตัดสินใจสุดท้ายยังขึ้นอยู่กับข้อมูลจริงและความพร้อมของคุณ'};
 }
 function renderReadingStage(b){
   const total=session.picked.length;
@@ -88,10 +185,10 @@ function renderReadingStage(b){
   const info=cardNarrative(session,i,CARDS,spreads,themeNames);
   const label=esc(themeNames[session.theme])+' · '+question;const profileHtml=profileDisplay(session);
   if(step===5){
-    b.innerHTML=`<div class="panel"><div class="step">เปิดไพ่ทีละใบ · ${i+1}/${total}</div><h3>${label}</h3>${i===0?profileHtml:""}<div class="reading-progress" aria-label="เปิดแล้ว ${count} จาก ${total} ใบ">${progress}</div><div class="topline"><span class="reading-label">${esc(role)}</span><span class="muted">เปิดแล้ว ${count}/${total}</span></div><div class="reveal-hero">${open?img(card,p.rev)+'<h3>'+esc(card.th)+'</h3><p class="muted">'+esc(card.en)+' · '+(p.rev?'กลับหัว':'ตั้งตรง')+'</p>':'<button class="back" id="tapCard" aria-label="พลิกไพ่ใบที่ '+(i+1)+'">✦</button><p class="muted">แตะไพ่หรือกดปุ่มเปิดไพ่ด้านล่าง</p>'}</div>${open?`<div class="meaning"><small>ความหมาย · ${p.rev?'กลับหัว':'ตั้งตรง'}</small><p>${esc(info.meaning)}</p></div><div class="notice"><strong>สังเกตภาพ</strong><br>${esc(info.visual)}</div><div class="meaning"><small>แนวทางเรื่อง${esc(themeNames[session.theme])}</small><p>${esc(info.advice)}${p.rev?' โดยพิจารณาข้อท้าทายของไพ่กลับหัวด้วย':''}</p></div><div class="notice"><strong>เชื่อมกับเรื่องของคุณ</strong><br>${esc(info.bridge)}</div>`:''}<div class="reading-actions">${open?`<button id="replayCard" class="secondary">🔊 ฟังคำอธิบายใบนี้อีกครั้ง</button><button id="nextReading" class="primary">${i+1<total?'เปิดไพ่ใบถัดไป ›':'ดูบทสรุปทั้งหมด ›'}</button>${i>0?'<button id="prevReading">‹ ย้อนดูใบก่อน</button>':''}`:'<button id="openReading" class="primary">✦ เปิดไพ่ใบที่ '+(i+1)+'</button>'}</div><label class="checkline"><input type="checkbox" id="autoVoiceReading" ${session.autoVoice?'checked':''}> อ่านเสียงอัตโนมัติเมื่อเปิดไพ่</label><p class="muted">คุณเลือกฟังซ้ำหรือไปต่อได้ทันที ไม่จำเป็นต้องฟังจนจบ</p></div>`;
+    b.innerHTML=`<div class="panel"><div class="step">เปิดไพ่ทีละใบ · ${i+1}/${total}</div><h3>${label}</h3>${i===0?profileHtml:""}<div class="reading-progress" aria-label="เปิดแล้ว ${count} จาก ${total} ใบ">${progress}</div><div class="topline"><span class="reading-label">${esc(role)}</span><span class="muted">เปิดแล้ว ${count}/${total}</span></div><div class="reveal-hero">${cardFlipMarkup(card,p.rev,open,i)}${open?'<h3>'+esc(card.th)+'</h3><p class="muted">'+esc(card.en)+' · '+(p.rev?'กลับหัว':'ตั้งตรง')+'</p>':'<p class="muted" id="flipCaption">แตะไพ่เพื่อพลิก หรือกดเปิดไพ่ด้านล่าง</p>'}</div>${open?`<div class="meaning"><small>ความหมาย · ${p.rev?'กลับหัว':'ตั้งตรง'}</small><p>${esc(info.meaning)}</p></div><div class="notice"><strong>สังเกตภาพ</strong><br>${esc(info.visual)}</div><div class="meaning"><small>แนวทางเรื่อง${esc(themeNames[session.theme])}</small><p>${esc(info.advice)}${p.rev?' โดยพิจารณาข้อท้าทายของไพ่กลับหัวด้วย':''}</p></div><div class="notice"><strong>เชื่อมกับเรื่องของคุณ</strong><br>${esc(info.bridge)}</div>`:''}<div class="reading-actions">${open?`<button id="replayCard" class="secondary">🔊 ฟังคำอธิบายใบนี้อีกครั้ง</button><button id="nextReading" class="primary">${i+1<total?'เปิดไพ่ใบถัดไป ›':'ดูบทสรุปทั้งหมด ›'}</button>${i>0?'<button id="prevReading">‹ ย้อนดูใบก่อน</button>':''}`:'<button id="openReading" class="primary">✦ เปิดไพ่ใบที่ '+(i+1)+'</button>'}</div><label class="checkline"><input type="checkbox" id="autoVoiceReading" ${session.autoVoice?'checked':''}> อ่านเสียงอัตโนมัติเมื่อเปิดไพ่</label><p class="muted">คุณเลือกฟังซ้ำหรือไปต่อได้ทันที ไม่จำเป็นต้องฟังจนจบ</p></div>`;
     const av=$('autoVoiceReading');av.onchange=()=>{session.autoVoice=av.checked;put('autoVoice',av.checked);if(!av.checked)arcanaAudio.stopVoice()};
-    const flip=()=>{if(i!==session.opened)return;session.opened=i+1;arcanaAudio.play('reveal');renderPractice();if(session.autoVoice)arcanaAudio.speak(info.voice,'ไพ่ใบที่ '+(i+1))};
-    if(open){$('replayCard').onclick=()=>arcanaAudio.speak(info.voice,'ไพ่ใบที่ '+(i+1));$('nextReading').onclick=()=>{arcanaAudio.stopVoice();if(i+1<total)session.cursor=i+1;else step=6;renderPractice()};if(i>0)$('prevReading').onclick=()=>{arcanaAudio.stopVoice();session.cursor=i-1;renderPractice()}}
+    const flip=()=>{if(animationBusy||i!==session.opened)return;$('flipScene').classList.add('flipped');$('flipCaption').textContent='กำลังเปิดไพ่…';arcanaAudio.play('reveal');if(session.autoVoice)arcanaAudio.speak(info.voice,'ไพ่ใบที่ '+(i+1));runTableAnimation(b,740,()=>{session.opened=i+1;renderPractice()})};
+    if(open){$('replayCard').onclick=()=>arcanaAudio.speak(info.voice,'ไพ่ใบที่ '+(i+1));$('nextReading').onclick=()=>{arcanaAudio.stopVoice();if(i+1<total)session.cursor=i+1;else step=6;renderPractice();scrollReadingTop()};if(i>0)$('prevReading').onclick=()=>{arcanaAudio.stopVoice();session.cursor=i-1;renderPractice();scrollReadingTop()}}
     else{$('tapCard').onclick=flip;$('openReading').onclick=flip}return;
   }
   const summary=summaryNarrative(session,CARDS,spreads,themeNames);
@@ -99,8 +196,8 @@ function renderReadingStage(b){
   $('speakSummary').onclick=()=>arcanaAudio.speak(summary.voice,'สรุปไพ่ทั้งหมด');
   $('readingNote').oninput=e=>session.note=e.target.value;
   $('saveReading').onclick=()=>{history.unshift({time:new Date().toISOString(),question:session.question,theme:session.theme,note:session.note,picked:session.picked,type:session.type});history=history.slice(0,50);put('history',history);session.saved=true;renderPractice()};
-  $('reviewReading').onclick=()=>{arcanaAudio.stopVoice();session.cursor=0;step=5;renderPractice()};
-  $('again').onclick=()=>{arcanaAudio.stopVoice();step=0;session=null;renderPractice()};
+  $('reviewReading').onclick=()=>{arcanaAudio.stopVoice();session.cursor=0;step=5;renderPractice();scrollReadingTop()};
+  $('again').onclick=()=>{arcanaAudio.stopVoice();step=0;session=null;renderPractice();scrollReadingTop()};
   b.querySelectorAll('[data-read-card]').forEach(x=>x.onclick=()=>{const k=+x.dataset.readCard;arcanaAudio.speak(cardNarrative(session,k,CARDS,spreads,themeNames).voice,'ไพ่ใบที่ '+(k+1))});
   b.querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>{arcanaAudio.stopVoice();group='all';index=+x.dataset.open;reversed=false;show('guide')});
 }
