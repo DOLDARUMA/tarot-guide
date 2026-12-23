@@ -46,7 +46,9 @@
 @media(max-width:360px){.cut-scene{gap:7px}.drawgrid{gap:5px}.card-table{padding:16px 8px}}
 @media(prefers-reduced-motion:reduce){.shuffle-scene.running .back,.cut-scene.running .cut-pile{animation-duration:.01ms!important;animation-delay:0ms!important}.flip-inner,.flight-card{transition-duration:.01ms!important}}
 
-</style></head><body><header><div class="brand"><div class="logo">☾</div><div><div class="eyebrow">The art of reading</div><h1>ARCANA</h1></div></div><button id="install" class="smallbtn hidden">＋ ติดตั้งแอป</button><span id="headerSub" class="muted">Tarot Guide · v1.5</span><button id="soundToggle" class="smallbtn" type="button" aria-pressed="true">🔊 เสียง</button></header><main><div class="soundbar"><button id="soundTest" type="button">▶ ทดสอบเสียง</button><span id="soundStatus" class="muted" role="status"></span></div><div id="speechBar" class="speechbar hidden"><span id="speechState" role="status" aria-live="polite"></span><button id="speechStop" type="button">■ หยุดเสียงอ่าน</button></div>
+
+#voiceSettingsBtn{white-space:nowrap;min-height:44px}#voiceSettings{max-width:600px;margin:10px auto 16px}#voiceSettings .field input[type=range]{padding:0;min-height:44px;accent-color:var(--gold)}#voiceSettings label span{float:right;color:var(--gold)}#narratorInfo{margin:6px 0 0}.soundbar button{flex-shrink:0}@media(max-width:420px){.soundbar{gap:6px}.soundbar button{font-size:13px;padding:8px}.soundbar #soundStatus{flex-basis:100%;min-width:0}}
+</style></head><body><header><div class="brand"><div class="logo">☾</div><div><div class="eyebrow">The art of reading</div><h1>ARCANA</h1></div></div><button id="install" class="smallbtn hidden">＋ ติดตั้งแอป</button><span id="headerSub" class="muted">Tarot Guide · v1.6</span><button id="soundToggle" class="smallbtn" type="button" aria-pressed="true">🔊 เสียง</button></header><main><div class="soundbar"><button id="soundTest" type="button">▶ ทดสอบเสียง</button><button id="voiceSettingsBtn" type="button" aria-expanded="false" aria-controls="voiceSettings">🎙 ตั้งค่าเสียงอ่าน</button><span id="soundStatus" class="muted" role="status"></span></div><section id="voiceSettings" class="panel hidden" aria-label="ตั้งค่าเสียงบรรยาย"><h3>เสียงบรรยายของ ARCANA</h3><p class="muted">เลือกเสียงภาษาไทยที่อุปกรณ์มี แล้วฟังตัวอย่างก่อนใช้งาน</p><div class="field"><label for="narratorVoice">ผู้บรรยาย</label><select id="narratorVoice"><option value="">อัตโนมัติ · แนะนำเสียงหญิงถ้ามี</option></select><p class="muted" id="narratorInfo" role="status"></p></div><div class="field"><label for="narratorStyle">สไตล์การอ่าน</label><select id="narratorStyle"><option value="podcast">พอดแคสต์ · นุ่มนวล เว้นจังหวะ</option><option value="normal">ธรรมชาติ · ความเร็วปกติ</option><option value="slow">อ่านช้า · ฟังง่าย</option></select></div><div class="field"><label for="narratorRate">ความเร็ว <span id="narratorRateLabel"></span></label><input id="narratorRate" type="range" min="0.7" max="1.15" step="0.05" value="0.9"></div><div class="field"><label for="narratorPitch">ระดับเสียง <span id="narratorPitchLabel"></span></label><input id="narratorPitch" type="range" min="0.85" max="1.15" step="0.05" value="1.05"></div><div class="reading-actions"><button class="primary" id="voicePreview" type="button">▶ ฟังเสียงตัวอย่าง</button><button id="voiceSettingsDone" type="button">เสร็จแล้ว</button></div><p class="muted">ระบบจำการตั้งค่าในเครื่องนี้เท่านั้น เสียงหญิงและคุณภาพเสียงขึ้นกับเสียงที่เบราว์เซอร์รองรับ</p></section><div id="speechBar" class="speechbar hidden"><span id="speechState" role="status" aria-live="polite"></span><button id="speechStop" type="button">■ หยุดเสียงอ่าน</button></div>
 <section id="guide"><div class="topline"><div><div class="sectiontitle">01 · Discover</div><h2>เปิดโลกไพ่ทาโรต์</h2></div><span id="position" class="muted"></span></div><div id="guideChips" class="chips"></div><div class="progress"><i id="progress"></i></div><div class="guide-layout"><div><div id="stage" class="stage" aria-label="ปัดซ้ายหรือขวาเพื่อเปลี่ยนไพ่"></div><div class="controls"><button id="prev">‹ ก่อนหน้า</button><button id="flip">↻ กลับหัว</button><button id="next">ถัดไป ›</button></div><button id="voiceRead" type="button">🔈 ฟังความหมายไพ่</button><span id="voiceStatus" class="muted" role="status"></span><div class="muted" style="text-align:center">ปัดซ้ายไปใบถัดไป · ปัดขวาย้อนกลับ</div></div><div id="details" aria-live="polite"></div></div></section>
 <section id="library" class="hidden"><div class="sectiontitle">02 · Library</div><h2>คลังไพ่ 78 ใบ</h2><div class="field"><input id="search" type="search" placeholder="ค้นชื่อไทย / อังกฤษ / ความหมาย" aria-label="ค้นไพ่"></div><div id="libChips" class="chips"></div><div class="two"><select id="element" aria-label="ธาตุ"><option value="all">ทุกธาตุ</option><option>ไฟ</option><option>น้ำ</option><option>ลม</option><option>ดิน</option></select><select id="theme" aria-label="หัวข้อ"><option value="all">ทุกหัวข้อ</option><option value="love">ความรัก / ความสัมพันธ์</option><option value="work">งาน / การพัฒนา</option><option value="money">เงิน / ความมั่นคง</option></select></div><p id="libCount" class="muted"></p><div id="libraryGrid" class="grid"></div></section>
 <section id="practice" class="hidden"><div class="sectiontitle">03 · Reading room</div><h2>ห้องฝึกอ่านไพ่</h2><p class="muted">ตั้งคำถาม · สับ · ตัด · หยิบ · สังเกต · ตีความ</p><div id="practiceBody"></div></section>
@@ -224,12 +226,48 @@ else tone(t,440,.13,.12);
 let id=++serial;peak=0;let start=performance.now();function sample(){if(id!==serial)return;peak=Math.max(peak,measure());if(performance.now()-start<850)requestAnimationFrame(sample);else if(kind==='test')status.textContent=peak>.001?'สร้างสัญญาณเสียงแล้ว ✓ ถ้ายังไม่ได้ยินให้เพิ่มเสียงสื่อในมือถือ':'ตรวจไม่พบสัญญาณเสียง ลองแตะทดสอบอีกครั้ง'}requestAnimationFrame(sample);return true;
 }catch(e){status.textContent='เปิดเสียงไม่ได้: '+(e.message||'ลองใหม่');return false}}
 const synth=window.speechSynthesis,bar=$a('speechBar'),state=$a('speechState'),stopButton=$a('speechStop');
+
+const voicePanel=$a('voiceSettings'),voiceSettingsBtn=$a('voiceSettingsBtn'),voiceSelect=$a('narratorVoice'),voiceInfo=$a('narratorInfo'),styleSelect=$a('narratorStyle'),rateInput=$a('narratorRate'),pitchInput=$a('narratorPitch'),rateLabel=$a('narratorRateLabel'),pitchLabel=$a('narratorPitchLabel'),previewBtn=$a('voicePreview'),doneBtn=$a('voiceSettingsDone');
+const voicePresets={podcast:{rate:.9,pitch:1.05},normal:{rate:1,pitch:1},slow:{rate:.8,pitch:1}};
+function validNarrator(p){const q=p&&typeof p==='object'?p:{};const style=Object.hasOwn(voicePresets,q.style)?q.style:'podcast',base=voicePresets[style];return {style,uri:typeof q.uri==='string'?q.uri:'',rate:Number.isFinite(q.rate)?Math.max(.7,Math.min(1.15,q.rate)):base.rate,pitch:Number.isFinite(q.pitch)?Math.max(.85,Math.min(1.15,q.pitch)):base.pitch}}
+let narrator=validNarrator(null);try{narrator=validNarrator(JSON.parse(localStorage.getItem('arcana-narrator')))}catch{}
+function voiceKey(v){return v.voiceURI||v.name}
+function thaiVoices(voices){return voices.filter(v=>/^th(?:[-_]|$)/i.test(v.lang||''))}
+function chooseNarrator(voices,uri){
+ const th=thaiVoices(voices);
+ if(uri){const chosen=th.find(v=>voiceKey(v)===uri);if(chosen)return chosen}
+ return th.find(v=>/premwadee|nicha|kanya|narisa|pattara|female|หญิง/i.test(v.name||'')&&!/\bmale\b/i.test(v.name||''))||th.find(v=>v.default)||th[0]||null;
+}
+function currentVoices(){try{return synth?synth.getVoices():[]}catch{return []}}
+function saveNarrator(){try{localStorage.setItem('arcana-narrator',JSON.stringify(narrator))}catch{}}
+function syncControls(){styleSelect.value=narrator.style;rateInput.value=narrator.rate;pitchInput.value=narrator.pitch;rateLabel.textContent=narrator.rate.toFixed(2)+'×';pitchLabel.textContent=narrator.pitch.toFixed(2)+'×'}
+function loadVoiceOptions(){
+ const voices=thaiVoices(currentVoices()),preferred=chooseNarrator(voices,narrator.uri);
+ voiceSelect.replaceChildren();
+ const automatic=document.createElement('option');automatic.value='';automatic.textContent='อัตโนมัติ · แนะนำเสียงหญิงถ้ามี';voiceSelect.appendChild(automatic);
+ for(const v of voices){const option=document.createElement('option');option.value=voiceKey(v);option.textContent=v.name+(v.localService?' · ในเครื่อง':'');voiceSelect.appendChild(option)}
+ voiceSelect.value=voices.some(v=>voiceKey(v)===narrator.uri)?narrator.uri:'';
+ if(!synth)voiceInfo.textContent='เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน';
+ else if(!voices.length)voiceInfo.textContent='ยังไม่พบเสียงภาษาไทยในรายการ ระบบจะลองใช้เสียงภาษาไทยเริ่มต้นของอุปกรณ์';
+ else voiceInfo.textContent='เสียงที่เลือกใช้: '+preferred.name+' · กดฟังตัวอย่างเพื่อตรวจสอบว่าเป็นเสียงที่ชอบ';
+}
+syncControls();loadVoiceOptions();
+if(synth){if(typeof synth.addEventListener==='function')synth.addEventListener('voiceschanged',loadVoiceOptions);else synth.onvoiceschanged=loadVoiceOptions;}
+voiceSettingsBtn.onclick=()=>{const opening=voicePanel.classList.contains('hidden');voicePanel.classList.toggle('hidden',!opening);voiceSettingsBtn.setAttribute('aria-expanded',String(opening));if(opening)loadVoiceOptions()};
+doneBtn.onclick=()=>{stopVoice();voicePanel.classList.add('hidden');voiceSettingsBtn.setAttribute('aria-expanded','false');voiceSettingsBtn.focus()};
+voiceSelect.onchange=()=>{stopVoice();narrator.uri=voiceSelect.value;saveNarrator();loadVoiceOptions()};
+styleSelect.onchange=()=>{stopVoice();narrator.style=styleSelect.value;narrator.rate=voicePresets[narrator.style].rate;narrator.pitch=voicePresets[narrator.style].pitch;saveNarrator();syncControls()};
+rateInput.oninput=()=>{narrator.rate=Number(rateInput.value);saveNarrator();syncControls()};
+pitchInput.oninput=()=>{narrator.pitch=Number(pitchInput.value);saveNarrator();syncControls()};
+previewBtn.onclick=()=>speak('สวัสดีค่ะ ยินดีต้อนรับสู่ อาร์คานา วันนี้เราจะค่อย ๆ เปิดไพ่ไปด้วยกันนะคะ ไพ่แต่ละใบมีเรื่องราวที่น่าสนใจ และมีมุมมองใหม่ให้เราได้ค้นพบ. มาเริ่มต้นกันเลยค่ะ','ตัวอย่างเสียงบรรยาย');
+function formatNarration(message,style){let t=String(message).replace(/\s*\.\s*/g,'\n').replace(/[ \t]{2,}/g,' ').trim();if(style==='podcast'){t=t.replace(/\n+/g,'\n\n').replace(/,\s*/g,', ')}return t}
+
 function stopVoice(){const previous=utterance;utterance=null;if(synth&&previous)synth.cancel();voiceBtn.textContent='🔈 ฟังความหมายไพ่';voiceStatus.textContent='';bar.classList.add('hidden');state.textContent=''}
 function speak(message,label='ความหมายไพ่'){
   stopVoice();bar.classList.remove('hidden');state.textContent='กำลังเตรียมเสียง · '+label;
   if(!synth||!window.SpeechSynthesisUtterance){state.textContent='ไม่รองรับเสียงอ่านในเบราว์เซอร์นี้ อ่านจากข้อความได้';return false}
-  const voices=synth.getVoices(),thai=voices.find(v=>/^th(?:[-_]|$)/i.test(v.lang));
-  const u=new SpeechSynthesisUtterance(message);u.lang='th-TH';if(thai)u.voice=thai;u.rate=.9;u.volume=1;utterance=u;
+  const thai=chooseNarrator(currentVoices(),narrator.uri);
+  const u=new SpeechSynthesisUtterance(formatNarration(message,narrator.style));u.lang='th-TH';if(thai)u.voice=thai;u.rate=narrator.rate;u.pitch=narrator.pitch;u.volume=1;utterance=u;
   u.onstart=()=>{if(utterance===u){state.textContent='กำลังอ่าน · '+label;voiceBtn.textContent='⏹ หยุดอ่าน'}};
   u.onend=()=>{if(utterance===u)stopVoice()};
   u.onerror=()=>{if(utterance===u){utterance=null;voiceBtn.textContent='🔈 ฟังความหมายไพ่';state.textContent='อ่านเสียงไม่ได้ ลองเปิดบริการอ่านออกเสียงภาษาไทยในมือถือ แล้วกดฟังอีกครั้ง'}};
@@ -240,7 +278,7 @@ stopButton.onclick=stopVoice;
 window.arcanaAudio={play,stopVoice,speak,diagnostics:()=>({state:ctx?.state||'not-started',enabled,peak})};refresh();
 toggle.addEventListener('click',()=>{setEnabled(!enabled);status.textContent=enabled?'เปิดเสียงเอฟเฟกต์แล้ว':'ปิดเสียงเอฟเฟกต์ (ยังฟังเสียงอ่านได้)';if(enabled)play('test')});
 test.addEventListener('click',()=>{setEnabled(true);status.textContent='กำลังทดสอบเสียง…';play('test')});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||b===toggle||b===test||b===voiceBtn||b===stopButton||b.id==='prev'||b.id==='next'||b.id==='tapCard'||b.id==='openReading'||b.id==='speakSummary'||b.id==='replayCard'||b.hasAttribute('data-read-card'))return;if(b.matches('[data-tab],[data-filter],[data-id],[data-open]'))stopVoice();play(b.id==='shuffleBtn'?'shuffle':b.hasAttribute('data-cut')?'cut':b.hasAttribute('data-pick')?'pick':b.id==='flip'?'flip':b.id==='startPractice'?'swipe':'tap')},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||b===toggle||b===test||b===voiceBtn||b===stopButton||b===voiceSettingsBtn||voicePanel.contains(b)||b.id==='prev'||b.id==='next'||b.id==='tapCard'||b.id==='openReading'||b.id==='speakSummary'||b.id==='replayCard'||b.hasAttribute('data-read-card'))return;if(b.matches('[data-tab],[data-filter],[data-id],[data-open]'))stopVoice();play(b.id==='shuffleBtn'?'shuffle':b.hasAttribute('data-cut')?'cut':b.hasAttribute('data-pick')?'pick':b.id==='flip'?'flip':b.id==='startPractice'?'swipe':'tap')},true);
 voiceBtn.addEventListener('click',()=>{if(utterance){stopVoice();return}const card=byGroup(group)[index];if(!card)return;speak(card.th+' '+(reversed?'กลับหัว':'ตั้งตรง')+' ความหมาย '+(reversed?card.rev:card.up)+' สิ่งที่เห็นในภาพ '+card.visual+' ความรัก '+card.love+' การงาน '+card.work+' การเงิน '+card.money,card.th)});
 window.addEventListener('pagehide',stopVoice);
 })();
