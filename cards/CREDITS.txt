@@ -1,0 +1,4 @@
+Rider–Waite–Smith tarot illustrations by Pamela Colman Smith (1909).
+Local JPEG copies obtained from https://github.com/Laleses/Tarot (classic RWS scans).
+Card filenames mapped by the original names of the existing deck. Nine of Wands uses Tarot_Nine_of_Wands.jpg.
+Original illustrations are public-domain in many jurisdictions; local copyright rules may vary.

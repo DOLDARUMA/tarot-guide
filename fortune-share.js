@@ -32,11 +32,11 @@ function star(ctx,x,y,r,color){
 }
 function imageFor(url){
  return new Promise(resolve=>{
-  if(!/^https:\/\/upload\.wikimedia\.org\//.test(url||'')){resolve(null);return}
+  if(!/^\.\/cards\/\d{2}\.jpg$/.test(url||'')){resolve(null);return}
   const im=new Image();let done=false;
   const finish=v=>{if(done)return;done=true;clearTimeout(timer);im.onload=im.onerror=null;resolve(v)};
-  const timer=setTimeout(()=>finish(null),5000);
-  im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';im.onload=()=>finish(im.naturalWidth>0?im:null);im.onerror=()=>finish(null);im.src=url;
+  const timer=setTimeout(()=>finish(null),12000);
+  im.referrerPolicy='no-referrer';im.onload=()=>finish(im.naturalWidth>0?im:null);im.onerror=()=>finish(null);im.src=url;
  });
 }
 function cardArt(ctx,c,img,x,y,w,h){
@@ -60,16 +60,16 @@ function render(canvas,data,format,images,include){
   }
   const center=(v,sz,col,w='400')=>txt(v,sz,col,w,'center',inner,W/2);
   function rule(){y+=sp(12);if(paint){ctx.strokeStyle='#c5aa84';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(margin,y);ctx.lineTo(W-margin,y);ctx.stroke();star(ctx,W/2,y,8,GOLD)}y+=sp(17)}
-  center('✦  A R C A N A  ✦',29,RED,'700');center('T A R O T   F O R T U N E',17,RED,'500');y+=sp(12);
+  center('✦  A R C A N A  ✦',32,RED,'700');center('T A R O T   F O R T U N E',18,RED,'500');y+=sp(16);
   center(data.summary.title,48,RED,'700');center('เรื่อง'+data.theme+'  ·  '+data.cards.length+' ใบ',25,INK,'500');
   if(include&&data.question){y+=sp(6);center(data.question,26,INK)}
   rule();
   const count=data.cards.length,gap=16,cell=Math.min((inner-gap*(count-1))/count,count===1?310:count===3?250:168),total=cell*count+gap*(count-1),first=(W-total)/2;
-  const cw=Math.min(cell-8,(count===1?166:count===3?148:138)*scale),ch=cw*1.55,top=y,ns=Math.max(17,24*scale),rs=Math.max(15,18*scale);
+  const cw=Math.min(cell-8,(count===1?250:count===3?208:150)*scale),ch=cw*1.68,top=y,ns=Math.max(17,24*scale),rs=Math.max(15,18*scale);
   let maxNames=0,maxRoles=0;
   for(let i=0;i<count;i++){
    const c=data.cards[i],cx=first+i*(cell+gap)+cell/2;
-   if(paint)cardArt(ctx,c,images[i],cx-cw/2,top,cw,ch);
+   if(paint){ctx.save();ctx.shadowColor='#38263955';ctx.shadowBlur=16;ctx.shadowOffsetY=8;cardArt(ctx,c,images[i],cx-cw/2,top,cw,ch);ctx.restore();}
    ctx.font='700 '+ns+'px '+FONT;const lines=wrap(ctx,c.name,cell-4);maxNames=Math.max(maxNames,lines.length*ns*1.5);
    if(paint){ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=INK;lines.forEach((l,j)=>ctx.fillText(l,cx,top+ch+sp(8)+j*ns*1.5))}
    ctx.font='400 '+rs+'px '+FONT;maxRoles=Math.max(maxRoles,wrap(ctx,c.role,cell-4).length*rs*1.5);
@@ -82,13 +82,13 @@ function render(canvas,data,format,images,include){
   }
   y=ry+maxRoles+sp(8);rule();
   for(const [k,v] of [['ภาพรวม',data.summary.story],['สิ่งที่ควรระวัง',data.summary.caution],['แนวโน้ม',data.summary.outlook],['คำแนะนำ',data.summary.action]]){
-   txt(k,29,RED,'700');txt(v,31,INK,'400');y+=sp(12);
+   if(paint){star(ctx,margin+9,y+sp(21),sp(9),GOLD)}txt(k,29,RED,'700','left',inner-30,margin+30);y+=sp(3);txt(v,31,INK,'400');y+=sp(14);
   }
   rule();center(data.summary.closing,26,RED,'500');y+=sp(9);
   if(paint){ctx.save();ctx.translate(W/2,y+sp(19));ctx.rotate(-.12);box(ctx,-sp(18),-sp(18),sp(36),sp(36),2,null,RED);star(ctx,0,0,sp(11),RED);ctx.restore()}
   y+=sp(44);center('คำอ่านตามสัญลักษณ์ไพ่ · ไม่ใช่การรับประกันอนาคต',18,'#745744');y+=sp(5);
-  center('doldaruma.github.io/tarot-guide  ·  #ARCANA',22,RED,'600');
-  if(images.some(Boolean))center('Rider–Waite–Smith · Wikimedia Commons',16,'#745744');
+  center('doldaruma.github.io/tarot-guide  ·  #ARCANA',23,RED,'700');
+  if(images.some(Boolean))center('Rider–Waite–Smith · Pamela Colman Smith',16,'#745744');
   return y;
  }
  let scale=1,content=layout(scale,false,0);
@@ -97,25 +97,37 @@ function render(canvas,data,format,images,include){
  if(H>8192)throw Error('ข้อความยาวเกินไปสำหรับภาพ กรุณาซ่อนคำถาม');
  canvas.width=W;canvas.height=H;
  const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#392b47');grad.addColorStop(.5,'#161a2e');grad.addColorStop(1,'#39283c');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
- const outer=story?50:30,top=story?100:30,offset=(H-content)/2;
+ const outer=story?42:30,offset=(H-content)/2,top=Math.min(story?108:30,Math.max(24,offset-44));
+ // Fine celestial details on the dark outer field.
+ for(let k=0;k<96;k++){const x=12+((k*137.51)%1056),y=12+((k*233.13)%(H-24));if(x<outer-5||x>W-outer+5||y<top-8||y>H-top+8){ctx.globalAlpha=.35+(k%5)*.12;star(ctx,x,y,k%11===0?7:2.4,'#e4bf80')}}ctx.globalAlpha=1;
  const paper=ctx.createLinearGradient(outer,top,W-outer,H-top);paper.addColorStop(0,'#fff8ea');paper.addColorStop(1,'#eee0c6');
  box(ctx,outer,top,W-outer*2,H-top*2,24,paper,GOLD);box(ctx,outer+15,top+15,W-outer*2-30,H-top*2-30,16,null,'#ceb18a');
  for(const [x,y] of [[outer+29,top+29],[W-outer-29,top+29],[outer+29,H-top-29],[W-outer-29,H-top-29]])star(ctx,x,y,12,GOLD);
+ // Decorative corner flourishes; keep clear of the reading.
+ for(const [x,y,sx,sy] of [[outer+32,top+32,1,1],[W-outer-32,top+32,-1,1],[outer+32,H-top-32,1,-1],[W-outer-32,H-top-32,-1,-1]]){
+  ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);ctx.strokeStyle='#b38c56';ctx.lineWidth=1.8;
+  ctx.beginPath();ctx.moveTo(12,0);ctx.bezierCurveTo(76,4,52,44,102,35);ctx.bezierCurveTo(70,31,95,4,128,0);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,12);ctx.bezierCurveTo(4,76,44,52,35,102);ctx.bezierCurveTo(31,70,4,95,0,128);ctx.stroke();
+  star(ctx,54,18,5,GOLD);star(ctx,18,54,5,GOLD);ctx.restore();
+ }
+ function crescent(x,y,r){ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fillStyle='#cba775';ctx.fill();ctx.beginPath();ctx.arc(r*.37,-r*.24,r*.85,0,Math.PI*2);ctx.fillStyle='#faf0dc';ctx.fill();ctx.restore()}
+ const space=offset-top;if(space>95){const cy=top+space*.46;crescent(W/2,cy,Math.min(42,space*.24));for(const d of [-1,1]){star(ctx,W/2+d*92,cy,13,GOLD);star(ctx,W/2+d*135,cy+14,5,GOLD);ctx.strokeStyle='#c9a779';ctx.beginPath();ctx.moveTo(W/2+d*155,cy);ctx.lineTo(W/2+d*230,cy);ctx.stroke()}}
+ if(space>95){const fy=H-top-space*.42;ctx.strokeStyle='#c9a779';ctx.beginPath();ctx.moveTo(W/2-170,fy);ctx.lineTo(W/2-32,fy);ctx.moveTo(W/2+32,fy);ctx.lineTo(W/2+170,fy);ctx.stroke();star(ctx,W/2,fy,18,GOLD);star(ctx,W/2-198,fy,5,GOLD);star(ctx,W/2+198,fy,5,GOLD)}
  layout(scale,true,offset);return {width:W,height:H,scale,artwork:images.filter(Boolean).length};
 }
 function mount(el,data){
  const q=id=>el.querySelector('#'+id),format=q('fortuneFormat'),include=q('fortuneIncludeQuestion'),preview=q('fortunePreview'),status=q('fortuneCopyStatus'),copy=q('copyFortune'),share=q('shareFortune'),download=q('downloadFortune'),textCopy=q('copyFortuneText');
  if(!format||!include||!preview||!status||!copy||!share||!download||!textCopy)return;
  let gen=0,ready=null;
- const canvas=document.createElement('canvas'),art=Promise.all(data.cards.map(c=>imageFor(c.img))),fonts=Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(r=>setTimeout(r,1200))]);
+ const canvas=document.createElement('canvas'),fonts=Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(r=>setTimeout(r,1200))]);
  const live=()=>el.contains(preview)&&preview.isConnected;
  const enable=on=>{copy.disabled=share.disabled=download.disabled=!on};
  async function build(){
   const seq=++gen;ready=null;enable(false);preview.hidden=true;status.textContent='กำลังเตรียมภาพ…';
   try{
-   const [images]=await Promise.all([art,fonts]);if(seq!==gen||!live())return;
+   const [images]=await Promise.all([Promise.all(data.cards.map(c=>imageFor(c.img))),fonts]);if(seq!==gen||!live())return;if(images.some(x=>!x))throw Error('โหลดภาพไพ่ไม่ครบ กรุณาตรวจอินเทอร์เน็ตแล้วกดลองใหม่');
    let meta=render(canvas,data,format.value,images,include.checked),url;
-   try{url=canvas.toDataURL('image/png')}catch(e){if(e.name!=='SecurityError')throw e;meta=render(canvas,data,format.value,images.map(()=>null),include.checked);url=canvas.toDataURL('image/png')}
+   url=canvas.toDataURL('image/png');
    const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('สร้าง PNG ไม่สำเร็จ')),'image/png'));
    if(seq!==gen||!live())return;
    const filename='ARCANA-Fortune-'+format.value+'.png';
@@ -123,7 +135,7 @@ function mount(el,data){
    status.textContent='พร้อมแชร์ '+meta.width+' × '+meta.height+' px'+(meta.artwork<data.cards.length?' · บางภาพไพ่โหลดไม่ได้ ใช้สัญลักษณ์พร้อมชื่อไพ่แทน':'');
   }catch(e){if(seq===gen&&live())status.textContent=e.message||'สร้างภาพไม่สำเร็จ'}
  }
- format.onchange=include.onchange=build;
+ format.onchange=include.onchange=build;const retry=q('retryFortune');if(retry)retry.onclick=build;
  copy.onclick=async()=>{if(!ready)return;try{if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error();await navigator.clipboard.write([new ClipboardItem({'image/png':ready.blob})]);status.textContent='คัดลอกรูปภาพแล้ว'}catch{status.textContent='คัดลอกรูปไม่ได้ในเบราว์เซอร์นี้ กรุณาบันทึก PNG'}};
  share.onclick=async()=>{if(!ready)return;const p={files:[ready.file]};try{if(!navigator.share||!navigator.canShare||!navigator.canShare(p)){status.textContent='เครื่องนี้ไม่รองรับแชร์ไฟล์โดยตรง กรุณาบันทึก PNG แล้วเปิดแอปที่ต้องการ';return}await navigator.share(p);status.textContent='ส่งภาพไปยังเมนูแชร์แล้ว'}catch(e){if(e.name!=='AbortError')status.textContent='แชร์ไม่ได้ กรุณาบันทึก PNG แล้วเลือกภาพในแอปที่ต้องการ'}};
  download.onclick=()=>{if(!ready)return;const url=URL.createObjectURL(ready.blob),a=document.createElement('a');a.href=url;a.download=ready.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='ส่งคำขอบันทึก PNG แล้ว หากเปิดเป็นภาพให้กดค้างเพื่อบันทึก'};
