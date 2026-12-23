@@ -10,16 +10,19 @@ def main():
     p.add_argument("--limit",type=int,default=1,help="Maximum new clips to generate (default: one)")
     p.add_argument("--max-credits",type=float,default=10,help="Estimated credit cap per run")
     p.add_argument("--clip",help="Only generate this clip, e.g. 37-upright")
+    p.add_argument("--starter",action="store_true",help="Use the 44-clip private evaluation pack")
     args=p.parse_args()
-    src=json.loads(SOURCE.read_text(encoding="utf-8"))
+    source=ROOT/"audio"/"starter-scripts.json" if args.starter else SOURCE
+    out=ROOT/"private-audio" if args.starter else OUT
+    src=json.loads(source.read_text(encoding="utf-8"))
     if args.limit<1 or args.max_credits<0: p.error("Invalid limit or cap")
-    mpath=OUT/"manifest.json"
+    mpath=out/"manifest.json"
     manifest=json.loads(mpath.read_text(encoding="utf-8")) if mpath.exists() else {"voice":"sanaechan","clips":{}}
     todo=[]
     for clip in src["clips"]:
         ident=clip["id"]
         if args.clip and ident!=args.clip: continue
-        target=OUT/(ident+".mp3")
+        target=out/(ident+".mp3")
         digest=hashlib.sha256(json.dumps([src["voice"],src["model"],src["speed"],clip["text"]],ensure_ascii=False).encode()).hexdigest()
         prior=manifest["clips"].get(ident,{})
         if target.is_file() and target.stat().st_size>128 and prior.get("hash")==digest: continue
@@ -37,6 +40,7 @@ def main():
     if budget>args.max_credits: p.error("Estimated cost exceeds --max-credits")
     key=os.environ.get("PAXA_API_KEY") or getpass.getpass("Paxa API key (hidden): ")
     if not key.strip(): p.error("Missing API key")
+    out.mkdir(parents=True,exist_ok=True)
     spent=0.0
     for clip,target,digest in selected:
         if spent+estimate(clip)>args.max_credits:

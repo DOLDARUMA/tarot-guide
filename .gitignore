@@ -1,0 +1,4 @@
+private-audio/
+.env
+.env.*
+*.mp3.tmp
