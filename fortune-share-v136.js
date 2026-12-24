@@ -174,7 +174,13 @@ function render(canvas,data,format,images,include,design='classic'){
   for(const [k,v] of [['ภาพรวม',data.summary.story],['สิ่งที่ควรระวัง',data.summary.caution],['แนวโน้ม',data.summary.outlook],['คำแนะนำ',data.summary.action]]){
    if(paint){star(ctx,margin+9,y+sp(21),sp(9),GOLD)}txt(k,29,RED,'700','left',inner-30,margin+30);y+=sp(3);txt(v,31,INK,'400');y+=sp(14);
   }
-  rule();center(data.summary.closing,26,RED,'500');y+=sp(9);
+  rule();
+  const verse=Array.isArray(data.summary.poem)&&data.summary.poem.length?data.summary.poem:null;
+  if(verse){center('✦ สารจากไพ่ ✦',20,RED,'600');y+=sp(5);
+   for(const line of verse)center(line,24,INK,'400');
+   if(data.summary.quote){y+=sp(6);center('「 '+data.summary.quote+' 」',26,RED,'600')}
+  }else center(data.summary.closing,26,RED,'500');
+  y+=sp(9);
   if(data.song&&data.song.title&&data.song.artist){
    y+=sp(8);
    const songTop=y,pad=sp(12);
@@ -322,7 +328,7 @@ function mount(el,data,prefix=''){
  copy.onclick=async()=>{if(!ready)return;try{if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error();await navigator.clipboard.write([new ClipboardItem({'image/png':ready.blob})]);status.textContent='คัดลอกรูปภาพแล้ว'}catch{status.textContent='คัดลอกรูปไม่ได้ในเบราว์เซอร์นี้ กรุณาบันทึก PNG'}};
  share.onclick=async()=>{if(!ready)return;const p={files:[ready.file]};try{if(!navigator.share||!navigator.canShare||!navigator.canShare(p)){status.textContent='เครื่องนี้ไม่รองรับแชร์ไฟล์โดยตรง กรุณาบันทึก PNG แล้วเปิดแอปที่ต้องการ';return}await navigator.share(p);status.textContent='ส่งภาพไปยังเมนูแชร์แล้ว'}catch(e){if(e.name!=='AbortError')status.textContent='แชร์ไม่ได้ กรุณาบันทึก PNG แล้วเลือกภาพในแอปที่ต้องการ'}};
  download.onclick=()=>{if(!ready)return;const url=URL.createObjectURL(ready.blob),a=document.createElement('a');a.href=url;a.download=ready.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='ส่งคำขอบันทึก PNG แล้ว หากเปิดเป็นภาพให้กดค้างเพื่อบันทึก'};
- textCopy.onclick=async()=>{try{const lines=[data.summary.title,(data.date?data.theme+' · '+data.date:'เรื่อง'+data.theme)+(include.checked&&data.question?' · '+data.question:''),...data.cards.map(c=>c.name+' ('+(c.rev?'กลับหัว':'ตั้งตรง')+')'),...['story','caution','outlook','action','closing'].map(k=>data.summary[k]),...(selectedSong?['♫ '+selectedSong.title+' – '+selectedSong.artist]:[]),'ARCANA · https://arcana-tarot-1pi.pages.dev/'];await navigator.clipboard.writeText(lines.join('\n\n'));status.textContent='คัดลอกข้อความแล้ว'}catch{status.textContent='เลือกข้อความบนใบคำทำนายเพื่อคัดลอกได้'}};
+ textCopy.onclick=async()=>{try{const lines=[data.summary.title,(data.date?data.theme+' · '+data.date:'เรื่อง'+data.theme)+(include.checked&&data.question?' · '+data.question:''),...data.cards.map(c=>c.name+' ('+(c.rev?'กลับหัว':'ตั้งตรง')+')'),...['story','caution','outlook','action'].map(k=>data.summary[k]),...(data.summary.poem?.length?['✦ สารจากไพ่ ✦\n'+data.summary.poem.join('\n'),...(data.summary.quote?['「 '+data.summary.quote+' 」']:[])]:[data.summary.closing]),'คำอ่านเชิงสัญลักษณ์จากไพ่ ไม่ใช่การรับประกันอนาคต',...(selectedSong?['♫ '+selectedSong.title+' – '+selectedSong.artist]:[]),'ARCANA · https://arcana-tarot-1pi.pages.dev/'];await navigator.clipboard.writeText(lines.join('\n\n'));status.textContent='คัดลอกข้อความแล้ว'}catch{status.textContent='เลือกข้อความบนใบคำทำนายเพื่อคัดลอกได้'}};
  build();
 }
 root.arcanaFortuneShare={mount,render,wrap,palettes:PALETTES,moodFor,resolveDesign};
