@@ -1,0 +1,61 @@
+/* ARCANA Celestial Mystic · visual layer only · v1.35 */
+:root{color-scheme:dark;--bg:#080b12;--panel:#121722;--gold:#e5c78b;--muted:#b9b4b0;--line:#514633;--ink:#f4eee2;--celestial-dark:#0a0e16;--celestial-gold:#c9aa70}
+html{background:#080b12;scrollbar-color:#77613e #10131b}
+body{background-color:#080b12;background-image:radial-gradient(ellipse at 50% 0%,#212a3c80,transparent 52%),url('./art/celestial-stars.svg'),linear-gradient(160deg,#0e1420,#080b12 60%,#14121b);color:var(--ink)}
+header{max-width:920px;padding-top:20px;padding-bottom:13px;border-bottom:1px solid #b99a5d3b}
+.brand{gap:12px}.brand h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:5px;color:#efd7a3;text-shadow:0 2px 18px #e4c27b24;font-size:clamp(22px,4vw,31px)}
+.eyebrow,.sectiontitle{letter-spacing:2.6px;color:var(--gold)}
+.logo{width:48px;height:48px;border:1px solid #c6a66f;border-radius:50%;background:radial-gradient(circle,#222e43,#0a0e16 75%);box-shadow:inset 0 0 0 4px #111725,inset 0 0 0 5px #977747,0 0 22px #b8985625;color:#efd6a0;font-family:Georgia,serif}
+main{max-width:920px}
+h2,h3{color:var(--ink)}h2{font-weight:650;letter-spacing:.1px}
+a{color:#e8ca90;text-underline-offset:3px}
+button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea{border-color:#5b4e39;background-color:#101722;color:var(--ink)}
+button{border-radius:11px;background-image:linear-gradient(145deg,#ffffff07,#00000012);transition:border-color .15s,box-shadow .15s}
+button.primary{background:linear-gradient(130deg,#ead3a1,#c6a36a 58%,#b58c4c);color:#16130e;border-color:#eed29a;box-shadow:0 3px 15px #c49f4a22;font-weight:700}
+button.active,.chips button.active{background:#302b22;color:#f4dcaa;border-color:#c6a66e;box-shadow:inset 0 0 0 1px #c6a66e25}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #efce89;outline-offset:3px}
+input::placeholder,textarea::placeholder{color:#aaa6a0}input[type=checkbox],input[type=radio],input[type=range]{accent-color:#dfbc7e}
+.panel{border-color:#70604499;border-radius:15px;background:linear-gradient(145deg,#1b2430ed,#10151fed 65%,#121721);box-shadow:0 10px 28px #0003}
+.notice,.profile-opt,.settings-group,.reading-plain,.fortune-song-picker,.soundtrack,.soundtrack-row,.speechbar{background:#111723;border-color:#716044;color:var(--ink)}
+.notice p,.muted,.field label,.spread-choices legend,.table-caption{color:var(--muted)}
+.spread-option,.tile,.fortune-theme-option{background:#101620;border-color:#534834}
+.spread-option:has(input:checked),.fortune-theme-option:has(input:checked){border-color:#d5b575;background:#29251e;box-shadow:inset 0 0 0 1px #d5b57533}
+.spread-mini i{background:#141d2b;border-color:#9b8050}
+.topic .symbol,.daily-topic-icon,.soundtrack-art{background:#201d18;border-color:#806742;color:#e7c789}
+.topic p{color:#ded9d0}.tag{border-color:#897044;color:var(--gold)}
+.nav{background:#090d15f2;border-top:1px solid #9b805077;box-shadow:0 -8px 28px #0004}
+.nav button{color:#b6b2a9;border:0;background:transparent}.nav button span{color:#d3b579;font-family:Georgia,serif}.nav button.active{color:#f2d59a;background:#c9aa7014;border-radius:10px;box-shadow:inset 0 1px #c9aa7077}
+.stage,.card-table,.daily-altar{background-color:#0b101a;background-image:radial-gradient(ellipse at 50% 40%,#29364b90,transparent 68%),url('./art/celestial-stars.svg');border-color:#947744;box-shadow:0 12px 40px #0006,inset 0 0 0 4px #bda06a0b}
+.card-table{background-image:radial-gradient(ellipse at center,#212d4277,transparent 72%),url('./art/celestial-altar.svg'),url('./art/celestial-stars.svg');background-size:auto,min(90%,540px) auto,800px;background-position:center;background-repeat:no-repeat,no-repeat,repeat}
+.card-table:before{inset:7px;border:1px solid #bda06a48;border-radius:13px}
+.stage:before,.stage:after{color:#d5b47588}
+.cardart{border-color:#c4a26a;box-shadow:0 8px 24px #000a,0 0 22px #d5b47519;background:#101620}
+.back,.card-table .back,.flip-back,.flight-card,.arcana-lift,.chosen-slot.filled,.daily-back{background-image:url('./art/celestial-back.svg');background-size:100% 100%;background-position:center;background-repeat:no-repeat;background-color:#101724;color:transparent;border:1px solid #c7a86d;outline:none;box-shadow:0 6px 18px #0009}
+.daily-back span,.daily-back b{visibility:hidden}
+.ritual-pile .back,.ritual-stack .back{box-shadow:2px 3px #51432e,4px 6px #b69a69,6px 9px #131925,0 12px 24px #0009}
+.arcana-lift{box-shadow:0 20px 32px #000b,0 0 18px #e1c07b50}
+.pick-table .drawgrid .back{aspect-ratio:.68;min-height:0}
+.chosen-slot,.ritual-stack,.pick-table .draw-hole,.ritual-pile .draw-hole{border-color:#c6a66b77;background-color:#0b111b80}
+.pick-table .chosen-slot.over,.ritual-pile .back.over,.ritual-stack.over{border-color:#ffe0a0;box-shadow:0 0 18px #e8be7555,inset 0 0 12px #e8be7522}
+.flip-scene{filter:drop-shadow(0 10px 18px #0005)}
+.daily-entry{background:linear-gradient(115deg,#2a2630,#111824 60%);border-color:#9a8050}
+.daily-orbit:before,.daily-orbit:after{border-color:#b89a675a}
+#soundInvitation,#privacyDialog{background:#141b27;border-color:#b29662;color:var(--ink);max-height:calc(100dvh - 32px);overflow:auto}
+#voiceSettingsBtn[aria-expanded="true"]{background:#30291f;color:#f5d79b}
+.soundtrack-actions a,.soundtrack-actions button{background:#151a22;border-color:#8a724b;color:#ead0a0}
+.progress,.reading-progress>span{background:#3a342b}.progress>i,.reading-progress>span.done{background:#d5b575}
+.fortune-export img{border:1px solid #a88a55;box-shadow:0 12px 25px #0006}
+.footer,.privacy-access{color:#b9b4b0}
+.celestial-hero{position:relative;isolation:isolate;overflow:hidden;min-height:186px;margin:2px 0 16px;padding:29px 20px 23px;text-align:center;border:1px solid #ad9059;border-radius:16px;background:radial-gradient(ellipse at 50% 10%,#35405a66,transparent 70%),url('./art/celestial-stars.svg'),#0d131f;box-shadow:inset 0 0 0 6px #0b1019,inset 0 0 0 7px #b9985e44,0 12px 24px #0005}
+.celestial-hero:before,.celestial-hero:after{content:"";position:absolute;width:64px;height:64px;background:url('./art/celestial-corner.svg') no-repeat center/contain;pointer-events:none;opacity:.8;z-index:-1}
+.celestial-hero:before{top:10px;left:10px}.celestial-hero:after{bottom:10px;right:10px;transform:rotate(180deg)}
+.celestial-hero .celestial-emblem{display:block;color:#e7c98b;font-family:Georgia,serif;font-size:34px;line-height:1.2;margin-bottom:8px}
+.celestial-hero .hero-kicker{font-size:10px;letter-spacing:3px;color:#d9b97e}
+.celestial-hero h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#efd6a1;font-size:clamp(21px,5vw,32px);letter-spacing:3px;line-height:1.35;margin:7px 0}
+.celestial-hero p{color:#d6cec0;font-size:13px;margin:9px auto 0;max-width:450px}
+body.celestial-aux{background-color:#080b12;color:var(--ink);background-image:radial-gradient(ellipse at top,#25314999,transparent 70%),url('./art/celestial-stars.svg')}
+body.celestial-aux h1,body.celestial-aux h2{color:var(--gold)}body.celestial-aux .panel{background:#141b27;border-color:#75613f}
+body.celestial-aux button,body.celestial-aux select{background:#141b27;border-color:#806b48;color:var(--ink)}
+@media(hover:hover){button:not(:disabled):hover{border-color:#d6b77f;box-shadow:0 0 15px #c6a66e14}.spread-option:hover,.tile:hover{border-color:#b9985e}}
+@media(max-width:420px){header{padding:12px 14px}.brand h1{font-size:23px;letter-spacing:3px}.logo{width:40px;height:40px}.celestial-hero{min-height:164px;padding:22px 16px 19px}.celestial-hero:before,.celestial-hero:after{width:44px;height:44px}.celestial-hero h3{letter-spacing:1.8px}.panel{border-radius:13px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
