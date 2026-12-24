@@ -507,6 +507,738 @@
     },
     "r-close": {
       "file": "r-close.mp3"
+    },
+    "o-intro": {
+      "file": "o-intro.mp3"
+    },
+    "o-v-00-u": {
+      "file": "o-v-00-u.mp3"
+    },
+    "o-v-00-r": {
+      "file": "o-v-00-r.mp3"
+    },
+    "o-v-01-u": {
+      "file": "o-v-01-u.mp3"
+    },
+    "o-v-01-r": {
+      "file": "o-v-01-r.mp3"
+    },
+    "o-v-02-u": {
+      "file": "o-v-02-u.mp3"
+    },
+    "o-v-02-r": {
+      "file": "o-v-02-r.mp3"
+    },
+    "o-v-03-u": {
+      "file": "o-v-03-u.mp3"
+    },
+    "o-v-03-r": {
+      "file": "o-v-03-r.mp3"
+    },
+    "o-v-04-u": {
+      "file": "o-v-04-u.mp3"
+    },
+    "o-v-04-r": {
+      "file": "o-v-04-r.mp3"
+    },
+    "o-v-05-u": {
+      "file": "o-v-05-u.mp3"
+    },
+    "o-v-05-r": {
+      "file": "o-v-05-r.mp3"
+    },
+    "o-v-06-u": {
+      "file": "o-v-06-u.mp3"
+    },
+    "o-v-06-r": {
+      "file": "o-v-06-r.mp3"
+    },
+    "o-v-07-u": {
+      "file": "o-v-07-u.mp3"
+    },
+    "o-v-07-r": {
+      "file": "o-v-07-r.mp3"
+    },
+    "o-v-08-u": {
+      "file": "o-v-08-u.mp3"
+    },
+    "o-v-08-r": {
+      "file": "o-v-08-r.mp3"
+    },
+    "o-v-09-u": {
+      "file": "o-v-09-u.mp3"
+    },
+    "o-v-09-r": {
+      "file": "o-v-09-r.mp3"
+    },
+    "o-v-10-u": {
+      "file": "o-v-10-u.mp3"
+    },
+    "o-v-10-r": {
+      "file": "o-v-10-r.mp3"
+    },
+    "o-v-11-u": {
+      "file": "o-v-11-u.mp3"
+    },
+    "o-v-11-r": {
+      "file": "o-v-11-r.mp3"
+    },
+    "o-v-12-u": {
+      "file": "o-v-12-u.mp3"
+    },
+    "o-v-12-r": {
+      "file": "o-v-12-r.mp3"
+    },
+    "o-v-13-u": {
+      "file": "o-v-13-u.mp3"
+    },
+    "o-v-13-r": {
+      "file": "o-v-13-r.mp3"
+    },
+    "o-v-14-u": {
+      "file": "o-v-14-u.mp3"
+    },
+    "o-v-14-r": {
+      "file": "o-v-14-r.mp3"
+    },
+    "o-v-15-u": {
+      "file": "o-v-15-u.mp3"
+    },
+    "o-v-15-r": {
+      "file": "o-v-15-r.mp3"
+    },
+    "o-v-16-u": {
+      "file": "o-v-16-u.mp3"
+    },
+    "o-v-16-r": {
+      "file": "o-v-16-r.mp3"
+    },
+    "o-v-17-u": {
+      "file": "o-v-17-u.mp3"
+    },
+    "o-v-17-r": {
+      "file": "o-v-17-r.mp3"
+    },
+    "o-v-18-u": {
+      "file": "o-v-18-u.mp3"
+    },
+    "o-v-18-r": {
+      "file": "o-v-18-r.mp3"
+    },
+    "o-v-19-u": {
+      "file": "o-v-19-u.mp3"
+    },
+    "o-v-19-r": {
+      "file": "o-v-19-r.mp3"
+    },
+    "o-v-20-u": {
+      "file": "o-v-20-u.mp3"
+    },
+    "o-v-20-r": {
+      "file": "o-v-20-r.mp3"
+    },
+    "o-v-21-u": {
+      "file": "o-v-21-u.mp3"
+    },
+    "o-v-21-r": {
+      "file": "o-v-21-r.mp3"
+    },
+    "o-v-22-u": {
+      "file": "o-v-22-u.mp3"
+    },
+    "o-v-22-r": {
+      "file": "o-v-22-r.mp3"
+    },
+    "o-v-23-u": {
+      "file": "o-v-23-u.mp3"
+    },
+    "o-v-23-r": {
+      "file": "o-v-23-r.mp3"
+    },
+    "o-v-24-u": {
+      "file": "o-v-24-u.mp3"
+    },
+    "o-v-24-r": {
+      "file": "o-v-24-r.mp3"
+    },
+    "o-v-25-u": {
+      "file": "o-v-25-u.mp3"
+    },
+    "o-v-25-r": {
+      "file": "o-v-25-r.mp3"
+    },
+    "o-v-26-u": {
+      "file": "o-v-26-u.mp3"
+    },
+    "o-v-26-r": {
+      "file": "o-v-26-r.mp3"
+    },
+    "o-v-27-u": {
+      "file": "o-v-27-u.mp3"
+    },
+    "o-v-27-r": {
+      "file": "o-v-27-r.mp3"
+    },
+    "o-v-28-u": {
+      "file": "o-v-28-u.mp3"
+    },
+    "o-v-28-r": {
+      "file": "o-v-28-r.mp3"
+    },
+    "o-v-29-u": {
+      "file": "o-v-29-u.mp3"
+    },
+    "o-v-29-r": {
+      "file": "o-v-29-r.mp3"
+    },
+    "o-v-30-u": {
+      "file": "o-v-30-u.mp3"
+    },
+    "o-v-30-r": {
+      "file": "o-v-30-r.mp3"
+    },
+    "o-v-31-u": {
+      "file": "o-v-31-u.mp3"
+    },
+    "o-v-31-r": {
+      "file": "o-v-31-r.mp3"
+    },
+    "o-v-32-u": {
+      "file": "o-v-32-u.mp3"
+    },
+    "o-v-32-r": {
+      "file": "o-v-32-r.mp3"
+    },
+    "o-v-33-u": {
+      "file": "o-v-33-u.mp3"
+    },
+    "o-v-33-r": {
+      "file": "o-v-33-r.mp3"
+    },
+    "o-v-34-u": {
+      "file": "o-v-34-u.mp3"
+    },
+    "o-v-34-r": {
+      "file": "o-v-34-r.mp3"
+    },
+    "o-v-35-u": {
+      "file": "o-v-35-u.mp3"
+    },
+    "o-v-35-r": {
+      "file": "o-v-35-r.mp3"
+    },
+    "o-v-36-u": {
+      "file": "o-v-36-u.mp3"
+    },
+    "o-v-36-r": {
+      "file": "o-v-36-r.mp3"
+    },
+    "o-v-37-u": {
+      "file": "o-v-37-u.mp3"
+    },
+    "o-v-37-r": {
+      "file": "o-v-37-r.mp3"
+    },
+    "o-v-38-u": {
+      "file": "o-v-38-u.mp3"
+    },
+    "o-v-38-r": {
+      "file": "o-v-38-r.mp3"
+    },
+    "o-v-39-u": {
+      "file": "o-v-39-u.mp3"
+    },
+    "o-v-39-r": {
+      "file": "o-v-39-r.mp3"
+    },
+    "o-v-40-u": {
+      "file": "o-v-40-u.mp3"
+    },
+    "o-v-40-r": {
+      "file": "o-v-40-r.mp3"
+    },
+    "o-v-41-u": {
+      "file": "o-v-41-u.mp3"
+    },
+    "o-v-41-r": {
+      "file": "o-v-41-r.mp3"
+    },
+    "o-v-42-u": {
+      "file": "o-v-42-u.mp3"
+    },
+    "o-v-42-r": {
+      "file": "o-v-42-r.mp3"
+    },
+    "o-v-43-u": {
+      "file": "o-v-43-u.mp3"
+    },
+    "o-v-43-r": {
+      "file": "o-v-43-r.mp3"
+    },
+    "o-v-44-u": {
+      "file": "o-v-44-u.mp3"
+    },
+    "o-v-44-r": {
+      "file": "o-v-44-r.mp3"
+    },
+    "o-v-45-u": {
+      "file": "o-v-45-u.mp3"
+    },
+    "o-v-45-r": {
+      "file": "o-v-45-r.mp3"
+    },
+    "o-v-46-u": {
+      "file": "o-v-46-u.mp3"
+    },
+    "o-v-46-r": {
+      "file": "o-v-46-r.mp3"
+    },
+    "o-v-47-u": {
+      "file": "o-v-47-u.mp3"
+    },
+    "o-v-47-r": {
+      "file": "o-v-47-r.mp3"
+    },
+    "o-v-48-u": {
+      "file": "o-v-48-u.mp3"
+    },
+    "o-v-48-r": {
+      "file": "o-v-48-r.mp3"
+    },
+    "o-v-49-u": {
+      "file": "o-v-49-u.mp3"
+    },
+    "o-v-49-r": {
+      "file": "o-v-49-r.mp3"
+    },
+    "o-v-50-u": {
+      "file": "o-v-50-u.mp3"
+    },
+    "o-v-50-r": {
+      "file": "o-v-50-r.mp3"
+    },
+    "o-v-51-u": {
+      "file": "o-v-51-u.mp3"
+    },
+    "o-v-51-r": {
+      "file": "o-v-51-r.mp3"
+    },
+    "o-v-52-u": {
+      "file": "o-v-52-u.mp3"
+    },
+    "o-v-52-r": {
+      "file": "o-v-52-r.mp3"
+    },
+    "o-v-53-u": {
+      "file": "o-v-53-u.mp3"
+    },
+    "o-v-53-r": {
+      "file": "o-v-53-r.mp3"
+    },
+    "o-v-54-u": {
+      "file": "o-v-54-u.mp3"
+    },
+    "o-v-54-r": {
+      "file": "o-v-54-r.mp3"
+    },
+    "o-v-55-u": {
+      "file": "o-v-55-u.mp3"
+    },
+    "o-v-55-r": {
+      "file": "o-v-55-r.mp3"
+    },
+    "o-v-56-u": {
+      "file": "o-v-56-u.mp3"
+    },
+    "o-v-56-r": {
+      "file": "o-v-56-r.mp3"
+    },
+    "o-v-57-u": {
+      "file": "o-v-57-u.mp3"
+    },
+    "o-v-57-r": {
+      "file": "o-v-57-r.mp3"
+    },
+    "o-v-58-u": {
+      "file": "o-v-58-u.mp3"
+    },
+    "o-v-58-r": {
+      "file": "o-v-58-r.mp3"
+    },
+    "o-v-59-u": {
+      "file": "o-v-59-u.mp3"
+    },
+    "o-v-59-r": {
+      "file": "o-v-59-r.mp3"
+    },
+    "o-v-60-u": {
+      "file": "o-v-60-u.mp3"
+    },
+    "o-v-60-r": {
+      "file": "o-v-60-r.mp3"
+    },
+    "o-v-61-u": {
+      "file": "o-v-61-u.mp3"
+    },
+    "o-v-61-r": {
+      "file": "o-v-61-r.mp3"
+    },
+    "o-v-62-u": {
+      "file": "o-v-62-u.mp3"
+    },
+    "o-v-62-r": {
+      "file": "o-v-62-r.mp3"
+    },
+    "o-v-63-u": {
+      "file": "o-v-63-u.mp3"
+    },
+    "o-v-63-r": {
+      "file": "o-v-63-r.mp3"
+    },
+    "o-v-64-u": {
+      "file": "o-v-64-u.mp3"
+    },
+    "o-v-64-r": {
+      "file": "o-v-64-r.mp3"
+    },
+    "o-v-65-u": {
+      "file": "o-v-65-u.mp3"
+    },
+    "o-v-65-r": {
+      "file": "o-v-65-r.mp3"
+    },
+    "o-v-66-u": {
+      "file": "o-v-66-u.mp3"
+    },
+    "o-v-66-r": {
+      "file": "o-v-66-r.mp3"
+    },
+    "o-v-67-u": {
+      "file": "o-v-67-u.mp3"
+    },
+    "o-v-67-r": {
+      "file": "o-v-67-r.mp3"
+    },
+    "o-v-68-u": {
+      "file": "o-v-68-u.mp3"
+    },
+    "o-v-68-r": {
+      "file": "o-v-68-r.mp3"
+    },
+    "o-v-69-u": {
+      "file": "o-v-69-u.mp3"
+    },
+    "o-v-69-r": {
+      "file": "o-v-69-r.mp3"
+    },
+    "o-v-70-u": {
+      "file": "o-v-70-u.mp3"
+    },
+    "o-v-70-r": {
+      "file": "o-v-70-r.mp3"
+    },
+    "o-v-71-u": {
+      "file": "o-v-71-u.mp3"
+    },
+    "o-v-71-r": {
+      "file": "o-v-71-r.mp3"
+    },
+    "o-v-72-u": {
+      "file": "o-v-72-u.mp3"
+    },
+    "o-v-72-r": {
+      "file": "o-v-72-r.mp3"
+    },
+    "o-v-73-u": {
+      "file": "o-v-73-u.mp3"
+    },
+    "o-v-73-r": {
+      "file": "o-v-73-r.mp3"
+    },
+    "o-v-74-u": {
+      "file": "o-v-74-u.mp3"
+    },
+    "o-v-74-r": {
+      "file": "o-v-74-r.mp3"
+    },
+    "o-v-75-u": {
+      "file": "o-v-75-u.mp3"
+    },
+    "o-v-75-r": {
+      "file": "o-v-75-r.mp3"
+    },
+    "o-v-76-u": {
+      "file": "o-v-76-u.mp3"
+    },
+    "o-v-76-r": {
+      "file": "o-v-76-r.mp3"
+    },
+    "o-v-77-u": {
+      "file": "o-v-77-u.mp3"
+    },
+    "o-v-77-r": {
+      "file": "o-v-77-r.mp3"
+    },
+    "o-q-00": {
+      "file": "o-q-00.mp3"
+    },
+    "o-q-01": {
+      "file": "o-q-01.mp3"
+    },
+    "o-q-02": {
+      "file": "o-q-02.mp3"
+    },
+    "o-q-03": {
+      "file": "o-q-03.mp3"
+    },
+    "o-q-04": {
+      "file": "o-q-04.mp3"
+    },
+    "o-q-05": {
+      "file": "o-q-05.mp3"
+    },
+    "o-q-06": {
+      "file": "o-q-06.mp3"
+    },
+    "o-q-07": {
+      "file": "o-q-07.mp3"
+    },
+    "o-q-08": {
+      "file": "o-q-08.mp3"
+    },
+    "o-q-09": {
+      "file": "o-q-09.mp3"
+    },
+    "o-q-10": {
+      "file": "o-q-10.mp3"
+    },
+    "o-q-11": {
+      "file": "o-q-11.mp3"
+    },
+    "o-q-12": {
+      "file": "o-q-12.mp3"
+    },
+    "o-q-13": {
+      "file": "o-q-13.mp3"
+    },
+    "o-q-14": {
+      "file": "o-q-14.mp3"
+    },
+    "o-q-15": {
+      "file": "o-q-15.mp3"
+    },
+    "o-q-16": {
+      "file": "o-q-16.mp3"
+    },
+    "o-q-17": {
+      "file": "o-q-17.mp3"
+    },
+    "o-q-18": {
+      "file": "o-q-18.mp3"
+    },
+    "o-q-19": {
+      "file": "o-q-19.mp3"
+    },
+    "o-q-20": {
+      "file": "o-q-20.mp3"
+    },
+    "o-q-21": {
+      "file": "o-q-21.mp3"
+    },
+    "o-q-22": {
+      "file": "o-q-22.mp3"
+    },
+    "o-q-23": {
+      "file": "o-q-23.mp3"
+    },
+    "o-q-24": {
+      "file": "o-q-24.mp3"
+    },
+    "o-q-25": {
+      "file": "o-q-25.mp3"
+    },
+    "o-q-26": {
+      "file": "o-q-26.mp3"
+    },
+    "o-q-27": {
+      "file": "o-q-27.mp3"
+    },
+    "o-q-28": {
+      "file": "o-q-28.mp3"
+    },
+    "o-q-29": {
+      "file": "o-q-29.mp3"
+    },
+    "o-q-30": {
+      "file": "o-q-30.mp3"
+    },
+    "o-q-31": {
+      "file": "o-q-31.mp3"
+    },
+    "o-q-32": {
+      "file": "o-q-32.mp3"
+    },
+    "o-q-33": {
+      "file": "o-q-33.mp3"
+    },
+    "o-q-34": {
+      "file": "o-q-34.mp3"
+    },
+    "o-q-35": {
+      "file": "o-q-35.mp3"
+    },
+    "o-q-36": {
+      "file": "o-q-36.mp3"
+    },
+    "o-q-37": {
+      "file": "o-q-37.mp3"
+    },
+    "o-q-38": {
+      "file": "o-q-38.mp3"
+    },
+    "o-q-39": {
+      "file": "o-q-39.mp3"
+    },
+    "o-q-40": {
+      "file": "o-q-40.mp3"
+    },
+    "o-q-41": {
+      "file": "o-q-41.mp3"
+    },
+    "o-q-42": {
+      "file": "o-q-42.mp3"
+    },
+    "o-q-43": {
+      "file": "o-q-43.mp3"
+    },
+    "o-q-44": {
+      "file": "o-q-44.mp3"
+    },
+    "o-q-45": {
+      "file": "o-q-45.mp3"
+    },
+    "o-q-46": {
+      "file": "o-q-46.mp3"
+    },
+    "o-q-47": {
+      "file": "o-q-47.mp3"
+    },
+    "o-q-48": {
+      "file": "o-q-48.mp3"
+    },
+    "o-q-49": {
+      "file": "o-q-49.mp3"
+    },
+    "o-q-50": {
+      "file": "o-q-50.mp3"
+    },
+    "o-q-51": {
+      "file": "o-q-51.mp3"
+    },
+    "o-q-52": {
+      "file": "o-q-52.mp3"
+    },
+    "o-q-53": {
+      "file": "o-q-53.mp3"
+    },
+    "o-q-54": {
+      "file": "o-q-54.mp3"
+    },
+    "o-q-55": {
+      "file": "o-q-55.mp3"
+    },
+    "o-q-56": {
+      "file": "o-q-56.mp3"
+    },
+    "o-q-57": {
+      "file": "o-q-57.mp3"
+    },
+    "o-q-58": {
+      "file": "o-q-58.mp3"
+    },
+    "o-q-59": {
+      "file": "o-q-59.mp3"
+    },
+    "o-q-60": {
+      "file": "o-q-60.mp3"
+    },
+    "o-q-61": {
+      "file": "o-q-61.mp3"
+    },
+    "o-q-62": {
+      "file": "o-q-62.mp3"
+    },
+    "o-q-63": {
+      "file": "o-q-63.mp3"
+    },
+    "o-q-64": {
+      "file": "o-q-64.mp3"
+    },
+    "o-q-65": {
+      "file": "o-q-65.mp3"
+    },
+    "o-q-66": {
+      "file": "o-q-66.mp3"
+    },
+    "o-q-67": {
+      "file": "o-q-67.mp3"
+    },
+    "o-q-68": {
+      "file": "o-q-68.mp3"
+    },
+    "o-q-69": {
+      "file": "o-q-69.mp3"
+    },
+    "o-q-70": {
+      "file": "o-q-70.mp3"
+    },
+    "o-q-71": {
+      "file": "o-q-71.mp3"
+    },
+    "o-q-72": {
+      "file": "o-q-72.mp3"
+    },
+    "o-q-73": {
+      "file": "o-q-73.mp3"
+    },
+    "o-q-74": {
+      "file": "o-q-74.mp3"
+    },
+    "o-q-75": {
+      "file": "o-q-75.mp3"
+    },
+    "o-q-76": {
+      "file": "o-q-76.mp3"
+    },
+    "o-q-77": {
+      "file": "o-q-77.mp3"
+    },
+    "o-t-general": {
+      "file": "o-t-general.mp3"
+    },
+    "o-t-love": {
+      "file": "o-t-love.mp3"
+    },
+    "o-t-work": {
+      "file": "o-t-work.mp3"
+    },
+    "o-t-money": {
+      "file": "o-t-money.mp3"
+    },
+    "o-r-fire": {
+      "file": "o-r-fire.mp3"
+    },
+    "o-r-water": {
+      "file": "o-r-water.mp3"
+    },
+    "o-r-air": {
+      "file": "o-r-air.mp3"
+    },
+    "o-r-earth": {
+      "file": "o-r-earth.mp3"
+    },
+    "o-original-five": {
+      "file": "o-original-five.mp3"
     }
   }
 }
