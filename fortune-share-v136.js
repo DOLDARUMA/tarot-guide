@@ -126,7 +126,9 @@ function cardArt(ctx,c,img,x,y,w,h,p){
  if(!img||!img.naturalWidth||!img.naturalHeight)throw Error('ภาพหน้าของไพ่ยังโหลดไม่ครบ');
  box(ctx,x,y,w,h,10,p.frame,p.gold);
  ctx.save();ctx.translate(x+w/2,y+h/2);if(c.rev)ctx.rotate(Math.PI);
- const z=Math.min((w-12)/img.naturalWidth,(h-12)/img.naturalHeight);
+ const celestial=typeof c.img==='string'&&c.img.startsWith('data:image/webp;base64,');
+ const pad=celestial?2:12;
+ const z=Math.min((w-pad)/img.naturalWidth,(h-pad)/img.naturalHeight);
  ctx.drawImage(img,-img.naturalWidth*z/2,-img.naturalHeight*z/2,img.naturalWidth*z,img.naturalHeight*z);
  ctx.restore();
 }
@@ -153,7 +155,7 @@ function render(canvas,data,format,images,include,design='classic'){
   if(include&&data.question){y+=sp(6);center(data.question,26,INK)}
   rule();
   const count=data.cards.length,gap=16,cell=Math.min((inner-gap*(count-1))/count,count===1?310:count===3?250:168),total=cell*count+gap*(count-1),first=(W-total)/2;
-  const cw=Math.min(cell-8,(count===1?250:count===3?208:150)*scale),ch=cw*1.68,top=y,ns=Math.max(17,24*scale),rs=Math.max(15,18*scale);
+  const cw=Math.min(cell-8,(count===1?250:count===3?208:150)*scale),ch=cw*(data.cards.every(c=>typeof c.img==='string'&&c.img.startsWith('data:image/webp;base64,'))?1.5:1.68),top=y,ns=Math.max(17,24*scale),rs=Math.max(15,18*scale);
   let maxNames=0,maxRoles=0;
   for(let i=0;i<count;i++){
    const c=data.cards[i],cx=first+i*(cell+gap)+cell/2;
