@@ -1,11 +1,11 @@
 // Deploy as a Cloudflare Worker. Store PAXA_API_KEY and ARCANA_ACCESS_CODE as secrets.
-const ORIGIN='https://doldaruma.github.io';
+const ORIGINS=new Set(['https://doldaruma.github.io','https://arcana-tarot-1pi.pages.dev']);
 export default {
  async fetch(request,env){
   const origin=request.headers.get('Origin');
-  const headers={'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization','Vary':'Origin','Cache-Control':'no-store'};
+  const headers={'Access-Control-Allow-Origin':ORIGINS.has(origin)?origin:'null','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization','Vary':'Origin','Cache-Control':'no-store'};
   const json=(status,error)=>new Response(JSON.stringify({error}),{status,headers:{...headers,'Content-Type':'application/json'}});
-  if(origin!==ORIGIN)return json(403,'origin_not_allowed');
+  if(!ORIGINS.has(origin))return json(403,'origin_not_allowed');
   if(new URL(request.url).pathname!=='/tts')return json(404,'not_found');
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
   if(request.method!=='POST')return json(405,'method_not_allowed');
