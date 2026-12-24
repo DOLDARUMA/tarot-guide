@@ -16,5 +16,22 @@ function buildPoem(picked,cards,theme){
  if(picked.length===1||theme!=='general')lines.push(THEME_LINES[theme]||THEME_LINES.general);
  return {poem:lines,quote};
 }
+const elements={'ไฟ':'fire','น้ำ':'water','ลม':'air','ดิน':'earth'};
+const oracleClips=[
+{id:'o-intro',title:'เปิดบทสารจากไพ่',text:'และนี่คือสารจากไพ่ ที่อยากฝากไว้ให้คุณในวันนี้ค่ะ'},
+...VERSES.flatMap((pair,k)=>pair.map((text,r)=>({id:'o-v-'+String(k).padStart(2,'0')+(r?'-r':'-u'),title:'สารจากไพ่ '+String(k).padStart(2,'0')+(r?' กลับหัว':' ตั้งตรง'),text}))),
+...QUOTES.map((text,k)=>({id:'o-q-'+String(k).padStart(2,'0'),title:'ข้อคิดปิดท้าย '+String(k).padStart(2,'0'),text})),
+...Object.entries(THEME_LINES).map(([k,text])=>({id:'o-t-'+k,title:'บทเชื่อม '+k,text})),
+...Object.entries(elements).map(([k,id])=>({id:'o-r-'+id,title:'ข้อคิดกลับหัว ธาตุ'+k,text:REVERSE_QUOTES[k]})),
+{id:'o-original-five',title:'บทต้นฉบับ ฤๅษีสู่ราชาเหรียญ',text:[...buildPoem([9,55,50,28,77].map(id=>({id,rev:false})),{77:{element:'ดิน'}},'general').poem,QUOTES[77]].join('\n')}
+];
+function oracleVoiceIds(picked,cards,theme){
+ const last=picked.at(-1),card=cards[last.id],t=Object.hasOwn(THEME_LINES,theme)?theme:'general';
+ if(t==='general'&&picked.length===5&&picked.every((p,k)=>!p.rev&&p.id===[9,55,50,28,77][k]))return ['o-intro','o-original-five'];
+ const queue=['o-intro',...picked.map(p=>'o-v-'+String(p.id).padStart(2,'0')+(p.rev?'-r':'-u'))];
+ if(picked.length===1||t!=='general')queue.push('o-t-'+t);
+ queue.push(last.rev?'o-r-'+elements[card.element]:'o-q-'+String(last.id).padStart(2,'0'));return queue;
+}
+root.arcanaOracleVoiceIds=oracleVoiceIds;root.arcanaOracleVoiceClips=oracleClips;const validIds=new Set(oracleClips.map(c=>c.id));root.arcanaOracleVoiceId=id=>validIds.has(id);
 root.arcanaOracleVerse=buildPoem;
 })(window);
