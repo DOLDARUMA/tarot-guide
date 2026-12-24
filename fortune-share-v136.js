@@ -139,7 +139,7 @@ function render(canvas,data,format,images,include,design='classic'){
  const story=format==='story',W=1080,ctx=canvas.getContext('2d');
  if(!ctx)throw Error('ไม่รองรับการสร้างภาพ');
  const margin=story?100:80,inner=W-2*margin;
- function layout(scale,paint,offset){
+ function layout(scale,paint,offset,compact=1){
   let y=offset||0;
   const sp=n=>n*scale;
   function txt(value,size,color,weight,align='left',width=inner,x=margin){
@@ -150,12 +150,12 @@ function render(canvas,data,format,images,include,design='classic'){
   const center=(v,sz,col,w='400')=>txt(v,sz,col,w,'center',inner,W/2);
   function rule(){y+=sp(12);if(paint){ctx.strokeStyle=p.rule;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(margin,y);ctx.lineTo(W-margin,y);ctx.stroke();star(ctx,W/2,y,8,GOLD)}y+=sp(17)}
   center('✦  A R C A N A  ✦',32,RED,'700');center('T A R O T   F O R T U N E',18,RED,'500');y+=sp(16);
-  center(data.summary.title,48,RED,'700');center(data.date?data.theme+' · '+data.date:'เรื่อง'+data.theme+'  ·  '+data.cards.length+' ใบ',25,INK,'500');
+  center(data.summary.title,42,RED,'700');center(data.date?data.theme+' · '+data.date:'เรื่อง'+data.theme+'  ·  '+data.cards.length+' ใบ',25,INK,'500');
   if(p.topic){y+=sp(4);center(moodText[0]+' · '+moodText[1],22,RED,'600')}
   if(include&&data.question){y+=sp(6);center(data.question,26,INK)}
   rule();
   const count=data.cards.length,gap=16,cell=Math.min((inner-gap*(count-1))/count,count===1?310:count===3?250:168),total=cell*count+gap*(count-1),first=(W-total)/2;
-  const cw=Math.min(cell-8,(count===1?250:count===3?208:150)*scale),ch=cw*(data.cards.every(c=>typeof c.img==='string'&&c.img.startsWith('data:image/webp;base64,'))?1.5:1.68),top=y,ns=Math.max(17,24*scale),rs=Math.max(15,18*scale);
+  const cw=Math.min(cell-8,(count===1?235:count===3?198:150)*scale*compact),ch=cw*(data.cards.every(c=>typeof c.img==='string'&&c.img.startsWith('data:image/webp;base64,'))?1.5:1.68),top=y,ns=Math.max(17,24*scale),rs=Math.max(15,18*scale);
   let maxNames=0,maxRoles=0;
   for(let i=0;i<count;i++){
    const c=data.cards[i],cx=first+i*(cell+gap)+cell/2;
@@ -172,15 +172,26 @@ function render(canvas,data,format,images,include,design='classic'){
   }
   y=ry+maxRoles+sp(8);rule();
   for(const [k,v] of [['ภาพรวม',data.summary.story],['สิ่งที่ควรระวัง',data.summary.caution],['แนวโน้ม',data.summary.outlook],['คำแนะนำ',data.summary.action]]){
-   if(paint){star(ctx,margin+9,y+sp(21),sp(9),GOLD)}txt(k,29,RED,'700','left',inner-30,margin+30);y+=sp(3);txt(v,31,INK,'400');y+=sp(14);
+   if(paint){star(ctx,margin+9,y+sp(17),sp(7),GOLD)}txt(k,25*compact,RED,'600','left',inner-30,margin+30);y+=sp(2);txt(v,27*compact,INK,'400');y+=sp(9);
   }
-  rule();
   const verse=Array.isArray(data.summary.poem)&&data.summary.poem.length?data.summary.poem:null;
-  if(verse){center('✦ สารจากไพ่ ✦',20,RED,'600');y+=sp(5);
-   for(const line of verse)center(line,24,INK,'400');
-   if(data.summary.quote){y+=sp(6);center('「 '+data.summary.quote+' 」',26,RED,'600')}
-  }else center(data.summary.closing,26,RED,'500');
-  y+=sp(9);
+  if(verse){
+   y+=sp(16);const start=y,pad=sp(18),width=inner-40;
+   const verseText=(v,sz,col,w='400')=>txt(v,sz,col,w,'center',width,W/2);
+   y+=pad;
+   if(paint){ctx.save();ctx.globalAlpha=.13;box(ctx,margin-13,start,inner+26,sp(40),sp(13),GOLD,null);ctx.restore()}
+   verseText('✦ สารจากไพ่ ✦',34,RED,'700');y+=sp(10);
+   for(const line of verse){verseText(line,35,INK,'500');y+=sp(3)}
+   if(data.summary.quote){
+    y+=sp(10);
+    if(paint){ctx.strokeStyle=p.rule;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W/2-112*scale,y);ctx.lineTo(W/2+112*scale,y);ctx.stroke();star(ctx,W/2,y,6*scale,GOLD)}
+    y+=sp(14);verseText('「 '+data.summary.quote+' 」',38,RED,'700');
+   }
+   y+=pad;
+   if(paint){box(ctx,margin-13,start,inner+26,y-start,sp(16),null,GOLD);box(ctx,margin-6,start+sp(7),inner+12,y-start-sp(14),sp(11),null,p.rule);
+    star(ctx,margin+3,start+sp(17),sp(7),GOLD);star(ctx,W-margin-3,start+sp(17),sp(7),GOLD)}
+  }else{rule();center(data.summary.closing,34,RED,'600')}
+  y+=sp(12);
   if(data.song&&data.song.title&&data.song.artist){
    y+=sp(8);
    const songTop=y,pad=sp(12);
@@ -207,8 +218,13 @@ function render(canvas,data,format,images,include,design='classic'){
   if(images.some(Boolean))center(data.cards.every(c=>typeof c.img==='string'&&c.img.startsWith('data:image/webp;base64,'))?'ARCANA · Celestial Mystic (Draft)':'Rider–Waite–Smith · Pamela Colman Smith · v1.32',16,p.muted);
   return y;
  }
- let scale=1,content=layout(scale,false,0);
- if(story){while(content>1540&&scale>.64){scale=Math.max(.64,scale-.04);content=layout(scale,false,0)}if(content>1540)throw Error('ข้อความยาวเกินพื้นที่สตอรี่ กรุณาเลือกการ์ดโพสต์หรือซ่อนคำถาม')}
+ let scale=1,compact=1,content=layout(scale,false,0,compact);
+ if(story){
+  // Preserve the oracle's visual priority: compress supporting text before shrinking the whole card.
+  while(content>1540&&compact>.84){compact=Math.max(.84,compact-.04);content=layout(scale,false,0,compact)}
+  while(content>1540&&scale>.62){scale=Math.max(.62,scale-.025);content=layout(scale,false,0,compact)}
+  if(content>1540)throw Error('ข้อความยาวเกินพื้นที่สตอรี่ กรุณาเลือกการ์ดโพสต์หรือซ่อนคำถาม')
+ }
  const H=story?1920:Math.max(1350,Math.ceil(content+164));
  if(H>8192)throw Error('ข้อความยาวเกินไปสำหรับภาพ กรุณาซ่อนคำถาม');
  canvas.width=W;canvas.height=H;
@@ -272,7 +288,7 @@ function render(canvas,data,format,images,include,design='classic'){
   for(let i=0;i<num;i++){const y=top+100+(H-2*top-200)*(i+.5)/num;glyph(ctx,p.topic==='love'?'heart':p.topic==='money'?'coin':p.topic==='work'?'wand':'star',W-outer/2,y,story?7:6,p.decor)}
   ctx.globalAlpha=1;
  }
- layout(scale,true,offset);return {width:W,height:H,scale,artwork:images.filter(Boolean).length,design:resolved,mood};
+ layout(scale,true,offset,compact);return {width:W,height:H,scale,compact,artwork:images.filter(Boolean).length,design:resolved,mood};
 }
 function mount(el,data,prefix=''){
  const q=id=>el.querySelector('#'+prefix+id),format=q('fortuneFormat'),include=q('fortuneIncludeQuestion'),preview=q('fortunePreview'),status=q('fortuneCopyStatus'),copy=q('copyFortune'),share=q('shareFortune'),download=q('downloadFortune'),textCopy=q('copyFortuneText');
@@ -321,7 +337,7 @@ function mount(el,data,prefix=''){
    if(seq!==gen||!live())return;
    const filename=(data.date?'ARCANA-Daily-':'ARCANA-Fortune-')+meta.design+'-'+format.value+'.png';
    ready={blob,file:new File([blob],filename,{type:'image/png'}),filename};preview.src=url;preview.hidden=false;enable(true);
-   status.textContent='พร้อมแชร์ '+meta.width+' × '+meta.height+' px · ภาพหน้าของไพ่ครบ '+meta.artwork+'/'+data.cards.length+' ใบ · v1.32';
+   status.textContent='พร้อมแชร์ '+meta.width+' × '+meta.height+' px · ภาพหน้าของไพ่ครบ '+meta.artwork+'/'+data.cards.length+' ใบ · v1.40';
   }catch(e){if(seq===gen&&live()){status.textContent=e.message||'สร้างภาพไม่สำเร็จ';if(fallback)fallback.open=true}}
  }
  format.onchange=include.onchange=build;const retry=q('retryFortune');if(retry)retry.onclick=build;
